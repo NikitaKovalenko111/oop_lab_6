@@ -8,9 +8,10 @@
 #include <QPainter>
 
 #include "../Point/Point.h"
+#include "classes/PrimitiveShape/PrimitiveShape.h"
 #include "classes/Shape/Shape.h"
 
-class CCircle: public Shape {
+class CCircle: public PrimitiveShape {
     public:
     CCircle(float radius, Point& center);
 

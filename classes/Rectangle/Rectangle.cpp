@@ -11,7 +11,7 @@ Rectangle::Rectangle(float width, float height, Point& p): p1(p.getX() - width /
                                                            p2(p.getX() + width / 2, p.getY() + height / 2),
                                                            p3(p.getX() + width / 2, p.getY() - height / 2),
                                                            p4(p.getX() - width / 2, p.getY() + height / 2),
-                                                           Shape({ SizeObject("Длина", width), SizeObject("Ширина", height) }, p) {}
+                                                           PrimitiveShape({ SizeObject("Длина", width), SizeObject("Ширина", height) }, p) {}
 
 void Rectangle::draw(QPainter &painter) {
     painter.setBrush(QBrush(this->color));
@@ -29,7 +29,7 @@ bool Rectangle::isClicked(Point &point) {
 }
 
 void Rectangle::move(int dx, int dy) {
-    Shape::move(dx, dy);
+    PrimitiveShape::move(dx, dy);
 
     this->p1.setX(this->p1.getX() + dx);
     this->p1.setY(this->p1.getY() + dy);
@@ -70,7 +70,7 @@ void Rectangle::changeSize(std::vector<float> sizes) {
     p3 = Point(cx + halfWidth, cy - halfHeight);
     p4 = Point(cx - halfWidth, cy + halfHeight);
 
-    Shape::changeSize(sizes);
+    PrimitiveShape::changeSize(sizes);
 }
 
 Rectangle::~Rectangle() {}

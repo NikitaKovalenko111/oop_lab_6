@@ -1,13 +1,3 @@
-//
-// Created by nikit on 10/24/2026.
-//
-
-#include "Triangle.h"
-
-
-//
-// Created by nikit on 10/22/2026.
-//
 
 #include "Triangle.h"
 
@@ -16,7 +6,7 @@
 Triangle::Triangle(float size, Point& p): p1(p.getX(), p.getY()-((sqrt(3)*size)/3)),
 p2(p.getX()-(size/2), p.getY()+((sqrt(3)*size)/6)),
 p3(p.getX()+(size/2), p.getY()+((sqrt(3)*size)/6)),
-Shape({ SizeObject("Длина", size) }, p) {}
+PrimitiveShape({ SizeObject("Длина", size) }, p) {}
 
 void Triangle::draw(QPainter &painter) {
     painter.setBrush(QBrush(this->color));
@@ -49,7 +39,7 @@ std::string Triangle::getShapeName() {
 }
 
 void Triangle::move(int dx, int dy) {
-    Shape::move(dx, dy);
+    PrimitiveShape::move(dx, dy);
 
     this->p1.setX(this->p1.getX() + dx);
     this->p1.setY(this->p1.getY() + dy);
@@ -76,7 +66,7 @@ void Triangle::changeSize(std::vector<float> sizes) {
     p2 = Point(cx - size / 2.0f, cy + std::sqrt(3.0f) * size / 6.0f);
     p3 = Point(cx + size / 2.0f, cy + std::sqrt(3.0f) * size / 6.0f);
 
-    Shape::changeSize(sizes);
+    PrimitiveShape::changeSize(sizes);
 }
 
 QRectF Triangle::boundingRect() {

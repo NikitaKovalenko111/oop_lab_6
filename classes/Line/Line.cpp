@@ -6,7 +6,7 @@
 
 #include "components/PainterWidget/PainterWidget.h"
 
-Line::Line(float length, Point& p): p1(p.getX()-(length/2), p.getY()), p2(p.getX()+(length/2), p.getY()), Shape({ SizeObject("Длина", length) }, p) {}
+Line::Line(float length, Point& p): p1(p.getX()-(length/2), p.getY()), p2(p.getX()+(length/2), p.getY()), PrimitiveShape({ SizeObject("Длина", length) }, p) {}
 
 void Line::draw(QPainter &painter) {
     painter.setPen(QPen(this->color));
@@ -45,7 +45,7 @@ bool Line::isClicked(Point &point) {
 }
 
 void Line::move(int dx, int dy) {
-    Shape::move(dx, dy);
+    PrimitiveShape::move(dx, dy);
 
     this->p1.setX(this->p1.getX() + dx);
     this->p1.setY(this->p1.getY() + dy);
@@ -77,7 +77,7 @@ void Line::changeSize(std::vector<float> sizes) {
     p1 = Point(cx - half, cy);
     p2 = Point(cx + half, cy);
 
-    Shape::changeSize(sizes);
+    PrimitiveShape::changeSize(sizes);
 }
 
 Line::~Line() {}

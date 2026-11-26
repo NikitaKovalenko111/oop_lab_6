@@ -9,6 +9,7 @@
 #include <QPaintEvent>
 
 #include "classes/Point/Point.h"
+#include "classes/PrimitiveShape/PrimitiveShape.h"
 #include "classes/Storage/Storage.h"
 
 
@@ -41,7 +42,7 @@ private:
     Point *clickedPoint = nullptr;
     Storage* storage = nullptr;
     Qt::Key pressedKey = Qt::Key();
-    Shape* selectedShapeToCreate = nullptr;
+    PrimitiveShape* selectedShapeToCreate = nullptr;
     QPointF previousPressedPoint;
 
     bool isDragging = false;

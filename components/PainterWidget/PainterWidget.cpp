@@ -273,7 +273,13 @@ void PainterWidget::changeShapeSize(int size, std::string shapeObjectName) {
 
         this->selectedShapeToCreate->changeSize(sizesNums);
     } else {
-        std::vector<SizeObject> sizes = this->storage->getSelectedShape()->getSizes();
+        PrimitiveShape* prShape = dynamic_cast<PrimitiveShape *>(this->storage->getSelectedShape());
+
+        if (!prShape) {
+            return;
+        }
+
+        std::vector<SizeObject> sizes = prShape->getSizes();
         std::vector<float> sizesNums(sizes.size());
 
         for (int i = 0; i < sizes.size(); i++) {
@@ -287,14 +293,14 @@ void PainterWidget::changeShapeSize(int size, std::string shapeObjectName) {
             }
         }
 
-        this->storage->getSelectedShape()->changeSize(sizesNums);
+        prShape->changeSize(sizesNums);
 
         if (!this->isFit(this->storage->getSelectedShape()->boundingRect())) {
             for (int i = 0; i < sizes.size(); i++) {
                 sizesNums[i] = sizes[i].getSize();
             }
 
-            this->storage->getSelectedShape()->changeSize(sizesNums);
+            prShape->changeSize(sizesNums);
             emit this->shapeSizeReseted();
             return;
         }

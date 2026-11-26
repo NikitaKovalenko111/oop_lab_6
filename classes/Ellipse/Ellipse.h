@@ -4,10 +4,11 @@
 
 #ifndef OOP_LAB_4_ELLIPSE_H
 #define OOP_LAB_4_ELLIPSE_H
+#include "classes/PrimitiveShape/PrimitiveShape.h"
 #include "classes/Shape/Shape.h"
 
 
-class Ellipse: public Shape {
+class Ellipse: public PrimitiveShape {
 public:
     Ellipse(float radiusFirst, float radiusSecond, Point& center);
 

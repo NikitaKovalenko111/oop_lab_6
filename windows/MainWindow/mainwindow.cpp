@@ -1,8 +1,3 @@
-//
-// Created by nikit on 10/6/2026.
-//
-
-// You may need to build the project (run Qt uic code generator) to get "ui_MainWindow.h" resolved
 
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
@@ -104,13 +99,15 @@ void MainWindow::showInputs(Shape* shape) {
 
     this->ui->verticalLayout_3->addWidget(button);
 
-    if (shape == nullptr) {
+    if (shape == nullptr || shape->getShapeName() == "Group") {
         return;
     }
 
-    button->setStyleSheet("background-color: " + shape->getColor().name());
+    PrimitiveShape* prShape = dynamic_cast<PrimitiveShape*>(shape);
 
-    std::vector<SizeObject> sizes = shape->getSizes();
+    button->setStyleSheet("background-color: " + prShape->getColor().name());
+
+    std::vector<SizeObject> sizes = prShape->getSizes();
 
     QSize wsize = this->ui->widget->size();
 
@@ -121,7 +118,7 @@ void MainWindow::showInputs(Shape* shape) {
         QSpinBox* spinBox = new QSpinBox();
         spinBox->setMinimum(1);
         spinBox->setMaximum(wsize.width());
-        spinBox->setValue(shape->getSizes()[i].getSize());
+        spinBox->setValue(prShape->getSizes()[i].getSize());
 
         connect(spinBox, &QSpinBox::editingFinished, ui->widget, [spinBox, label, this]() {
             ui->widget->changeShapeSize(spinBox->value(), label->text().toStdString());

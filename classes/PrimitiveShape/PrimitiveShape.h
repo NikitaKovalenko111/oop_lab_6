@@ -1,0 +1,36 @@
+#ifndef OOP_LAB_6_PRIMITIVESHAPE_H
+#define OOP_LAB_6_PRIMITIVESHAPE_H
+#include <qcolor.h>
+
+#include "classes/Point/Point.h"
+#include <vector>
+
+#include "classes/Shape/Shape.h"
+#include "classes/SizeObject/SizeObject.h"
+
+
+class PrimitiveShape: public Shape {
+public:
+    virtual ~PrimitiveShape();
+
+    void move(int dx, int dy) override;
+
+    Point getCenter();
+
+    PrimitiveShape(std::vector<SizeObject> sizes, Point& center);
+
+    QColor getColor();
+
+    void changeColor(QColor color) override;
+
+    virtual void changeSize(std::vector<float> sizes);
+
+    virtual std::vector<SizeObject> getSizes();
+protected:
+    QColor color = QColor("red");
+    std::vector<SizeObject> sizes;
+    Point center;
+};
+
+
+#endif //OOP_LAB_6_PRIMITIVESHAPE_H

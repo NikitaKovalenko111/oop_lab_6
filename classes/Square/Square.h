@@ -4,10 +4,11 @@
 
 #ifndef OOP_LAB_4_SQUARE_H
 #define OOP_LAB_4_SQUARE_H
+#include "classes/PrimitiveShape/PrimitiveShape.h"
 #include "classes/Shape/Shape.h"
 
 
-class Square: public Shape {
+class Square: public PrimitiveShape {
 public:
     Square(float s, Point& p);
 

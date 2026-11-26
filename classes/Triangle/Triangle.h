@@ -5,12 +5,12 @@
 #ifndef OOP_LAB_4_TRIANGLE_H
 #define OOP_LAB_4_TRIANGLE_H
 #include "classes/Point/Point.h"
-#include <QPainter>
 
+#include "classes/PrimitiveShape/PrimitiveShape.h"
 #include "classes/Shape/Shape.h"
 
 
-class Triangle: public Shape {
+class Triangle: public PrimitiveShape {
 public:
     Triangle(float s, Point& p);
 

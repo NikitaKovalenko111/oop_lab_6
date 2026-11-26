@@ -4,10 +4,11 @@
 
 #ifndef OOP_LAB_4_RECTANGLE_H
 #define OOP_LAB_4_RECTANGLE_H
+#include "classes/PrimitiveShape/PrimitiveShape.h"
 #include "classes/Shape/Shape.h"
 
 
-class Rectangle: public Shape {
+class Rectangle: public PrimitiveShape {
 public:
     Rectangle(float width, float height, Point& p);
 

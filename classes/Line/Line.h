@@ -4,10 +4,11 @@
 
 #ifndef OOP_LAB_4_LINE_H
 #define OOP_LAB_4_LINE_H
+#include "classes/PrimitiveShape/PrimitiveShape.h"
 #include "classes/Shape/Shape.h"
 
 
-class Line: public Shape {
+class Line: public PrimitiveShape {
 public:
     Line(float s, Point& p);
 

@@ -7,6 +7,8 @@
 #include <iostream>
 #include <stack>
 
+#include "classes/PrimitiveShape/PrimitiveShape.h"
+
 Storage::Storage() {
     std::vector<Shape *> shapes;
 
@@ -155,7 +157,11 @@ Shape* Storage::getSelectedShape() {
 }
 
 void Storage::changeSize(Shape *shape, std::vector<float> sizes) {
-    shape->changeSize(sizes);
+    PrimitiveShape* prShape = dynamic_cast<PrimitiveShape*>(shape);
+
+    if (!prShape) {
+        prShape->changeSize(sizes);
+    }
 }
 
 Storage::~Storage() {

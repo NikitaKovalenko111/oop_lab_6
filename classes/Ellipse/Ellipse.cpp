@@ -4,7 +4,7 @@
 
 #include "Ellipse.h"
 
-Ellipse::Ellipse(float radiusFirst, float radiusSecond, Point& center) : Shape({ SizeObject("Горизонтальный радиус", radiusFirst), SizeObject("Вертикальный радиус", radiusSecond) }, center) {}
+Ellipse::Ellipse(float radiusFirst, float radiusSecond, Point& center) : PrimitiveShape({ SizeObject("Горизонтальный радиус", radiusFirst), SizeObject("Вертикальный радиус", radiusSecond) }, center) {}
 
 void Ellipse::draw(QPainter &painter) {
     painter.setBrush(QBrush(this->color));
@@ -15,7 +15,7 @@ void Ellipse::draw(QPainter &painter) {
 }
 
 void Ellipse::move(int dx, int dy) {
-    Shape::move(dx, dy);
+    PrimitiveShape::move(dx, dy);
 }
 
 bool Ellipse::isClicked(Point &point) {

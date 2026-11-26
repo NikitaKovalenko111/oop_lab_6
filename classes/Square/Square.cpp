@@ -10,7 +10,7 @@ Square::Square(float size, Point& p): p1(p.getX() - size / 2, p.getY() - size / 
   p2(p.getX() + size / 2, p.getY() + size / 2),
   p3(p.getX() + size / 2, p.getY() - size / 2),
   p4(p.getX() - size / 2, p.getY() + size / 2),
-  Shape({ SizeObject("Длина", size) }, p) {}
+  PrimitiveShape({ SizeObject("Длина", size) }, p) {}
 
 void Square::draw(QPainter &painter) {
     painter.setBrush(QBrush(this->color));
@@ -28,7 +28,7 @@ bool Square::isClicked(Point &point) {
 }
 
 void Square::move(int dx, int dy) {
-    Shape::move(dx, dy);
+    PrimitiveShape::move(dx, dy);
 
     this->p1.setX(this->p1.getX() + dx);
     this->p1.setY(this->p1.getY() + dy);
@@ -68,7 +68,7 @@ void Square::changeSize(std::vector<float> sizes) {
     p3 = Point(cx + half, cy - half);
     p4 = Point(cx - half, cy + half);
 
-    Shape::changeSize(sizes);
+    PrimitiveShape::changeSize(sizes);
 }
 
 Square::~Square() {}

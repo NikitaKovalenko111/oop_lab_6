@@ -4,7 +4,7 @@
 
 #include "CCircle.h"
 
-CCircle::CCircle(float radius, Point& center) : Shape({ SizeObject("Радиус", radius) }, center) {}
+CCircle::CCircle(float radius, Point& center) : PrimitiveShape({ SizeObject("Радиус", radius) }, center) {}
 
 void CCircle::draw(QPainter &painter) {
     painter.setBrush(QBrush(this->color));
@@ -15,7 +15,7 @@ void CCircle::draw(QPainter &painter) {
 }
 
 void CCircle::move(int dx, int dy) {
-    Shape::move(dx, dy);
+    PrimitiveShape::move(dx, dy);
 }
 
 QRectF CCircle::boundingRect() {

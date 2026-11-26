@@ -15,33 +15,23 @@ public:
     virtual ~Shape() = 0;
     virtual void draw(QPainter &painter) = 0;
     virtual bool isClicked(Point &point) = 0;
-    virtual void move(int dx, int dy);
+    virtual void move(int dx, int dy) = 0;
 
     virtual QRectF boundingRect() = 0;
 
-    Point getCenter();
+    virtual void changeColor(QColor color) = 0;
 
-    Shape(std::vector<SizeObject> sizes, Point& center);
-
-    void changeColor(QColor color);
-    QColor getColor();
+    Shape() = default;
 
     void select();
     void deselect();
     void drawSelection(QPainter &painter);
-
-    virtual void changeSize(std::vector<float> sizes);
-
-    virtual std::vector<SizeObject> getSizes();
 
     virtual std::string getShapeName() = 0;
 
     bool getIsSelected();
 protected:
     bool isSelected = false;
-    QColor color = QColor("red");
-    std::vector<SizeObject> sizes;
-    Point center;
 };
 
 
