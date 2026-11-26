@@ -1,0 +1,62 @@
+//
+// Created by nikit on 10/6/2026.
+//
+
+#ifndef OOP_LAB_4_PAINTERWIDGET_H
+#define OOP_LAB_4_PAINTERWIDGET_H
+
+#include <QWidget>
+#include <QPaintEvent>
+
+#include "classes/Point/Point.h"
+#include "classes/Storage/Storage.h"
+
+
+class PainterWidget : public QWidget {
+    Q_OBJECT
+
+public:
+    void setStorage(Storage *storage);
+
+    Shape* getSelectedShape();
+    Shape* getSelectedShapeToCreate();
+
+    int getSelectedShapesCount();
+
+    explicit PainterWidget(QWidget *parent = nullptr);
+
+public slots:
+    void changeShape(std::string shape);
+    void changeShapeSize(int size, std::string sizeObjectName);
+    void changeColor(QColor color);
+    void updateMinSize();
+
+signals:
+    void manySelected();
+    void oneSelected();
+    void noOneSelected();
+    void shapeSizeReseted();
+
+private:
+    Point *clickedPoint = nullptr;
+    Storage* storage = nullptr;
+    Qt::Key pressedKey = Qt::Key();
+    Shape* selectedShapeToCreate = nullptr;
+    QPointF previousPressedPoint;
+
+    bool isDragging = false;
+
+    bool isFit(QRectF rect);
+
+    ~PainterWidget();
+
+protected:
+    void mousePressEvent(QMouseEvent *event) override;
+    void keyPressEvent(QKeyEvent *event) override;
+    void paintEvent(QPaintEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
+};
+
+
+#endif //OOP_LAB_4_PAINTERWIDGET_H

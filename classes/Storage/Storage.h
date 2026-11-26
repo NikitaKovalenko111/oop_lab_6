@@ -1,0 +1,45 @@
+//
+// Created by nikit on 10/4/2026.
+//
+
+#ifndef OOP_LAB_4_STORAGE_H
+#define OOP_LAB_4_STORAGE_H
+#include <vector>
+
+#include "classes/Point/Point.h"
+#include "classes/Shape/Shape.h"
+
+class Storage {
+public:
+    Storage();
+
+    bool isEmpty();
+    bool hasOverlap(Point& pos);
+
+    int getSelectedCount();
+    int size();
+    Shape* getByIdx(int idx);
+
+    void moveSelected(int dx, int dy);
+    void changeSelectedColor(QColor color);
+    std::optional<QRectF> boundingRect();
+
+    bool isSelectedAt(Point& pos);
+
+    void add(Shape* shape);
+    void removeSelected();
+    void draw(QPainter &painter);
+    void toggleSelection(Point& pos);
+    void deselectAll();
+
+    void changeSize(Shape* shape, std::vector<float> sizes);
+
+    Shape* getSelectedShape();
+
+    ~Storage();
+private:
+    std::vector<Shape *> storage;
+};
+
+
+#endif //OOP_LAB_4_STORAGE_H

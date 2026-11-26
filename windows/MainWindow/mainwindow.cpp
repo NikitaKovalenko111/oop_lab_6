@@ -1,0 +1,158 @@
+//
+// Created by nikit on 10/6/2026.
+//
+
+// You may need to build the project (run Qt uic code generator) to get "ui_MainWindow.h" resolved
+
+#include "mainwindow.h"
+#include "ui_mainwindow.h"
+#include <QLabel>
+#include <QPushButton>
+#include <QSpinBox>
+#include <QColorDialog>
+
+#include "components/PainterWidget/PainterWidget.h"
+
+MainWindow::MainWindow(QWidget *parent) : QWidget(parent), ui(new Ui::MainWindow) {
+    Storage* storage = new Storage();
+
+    this->storage = storage;
+
+    ui->setupUi(this);
+    layout()->setSizeConstraint(QLayout::SetMinimumSize);
+
+    connect(ui->widget, &PainterWidget::shapeSizeReseted, this, &MainWindow::shapeSizeReset);
+    connect(this, &MainWindow::shapeButtonClicked, ui->widget, &PainterWidget::changeShape);
+    connect(this, &MainWindow::shapeColorChanged, ui->widget, &PainterWidget::changeColor);
+    connect(ui->widget, &PainterWidget::manySelected, this, [this]() {
+            this->showInputs(nullptr);
+        });
+    connect(ui->widget, &PainterWidget::oneSelected, this, [this]() {
+            this->showInputs(ui->widget->getSelectedShape());
+        });
+    connect(ui->widget, &PainterWidget::noOneSelected, this, [this]() {
+        this->showInputs(ui->widget->getSelectedShapeToCreate());
+    });
+
+    connect(ui->pushButton, &QPushButton::clicked, this, &MainWindow::onCircleButtonClicked);
+    connect(ui->pushButton_2, &QPushButton::clicked, this, &MainWindow::onLineButtonClicked);
+    connect(ui->pushButton_3, &QPushButton::clicked, this, &MainWindow::onSquareButtonClicked);
+    connect(ui->pushButton_4, &QPushButton::clicked, this, &MainWindow::onTriangleButtonClicked);
+    connect(ui->pushButton_5, &QPushButton::clicked, this, &MainWindow::onRectangleButtonClicked);
+    connect(ui->pushButton_6, &QPushButton::clicked, this, &MainWindow::onEllipseButtonClicked);
+
+    ui->widget->setStorage(storage);
+}
+
+Storage *MainWindow::getStorage() {
+    return this->storage;
+}
+
+MainWindow::~MainWindow() {
+    delete ui;
+    delete this->storage;
+}
+
+void MainWindow::deleteInputs() {
+    QLayoutItem* item;
+
+    while ((item = ui->verticalLayout_3->takeAt(0)) != nullptr) {
+
+        if (QWidget* widget = item->widget()) {
+            widget->deleteLater();
+        }
+
+        delete item;
+    }
+}
+
+void MainWindow::colorPickerClicked() {
+    QColor color = QColorDialog::getColor(Qt::white, this, "Выберите цвет");
+
+    if (!color.isValid()) {
+        return;
+    }
+
+    this->selectedColor = color;
+
+    emit(shapeColorChanged(color));
+
+    if (ui->widget->getSelectedShapesCount() > 1) {
+        this->showInputs(nullptr);
+    }
+    else if (ui->widget->getSelectedShape()) {
+        this->showInputs(ui->widget->getSelectedShape());
+    } else {
+        this->showInputs(ui->widget->getSelectedShapeToCreate());
+    }
+}
+
+void MainWindow::shapeSizeReset() {
+    if (ui->widget->getSelectedShape()) {
+        deleteInputs();
+        showInputs(ui->widget->getSelectedShape());
+    }
+}
+
+void MainWindow::showInputs(Shape* shape) {
+    deleteInputs();
+
+    QPushButton* button = new QPushButton();
+    button->setStyleSheet("background-color: white");
+
+    connect(button, &QPushButton::clicked, this, &MainWindow::colorPickerClicked);
+
+    this->ui->verticalLayout_3->addWidget(button);
+
+    if (shape == nullptr) {
+        return;
+    }
+
+    button->setStyleSheet("background-color: " + shape->getColor().name());
+
+    std::vector<SizeObject> sizes = shape->getSizes();
+
+    QSize wsize = this->ui->widget->size();
+
+    for (int i = 0; i < sizes.size(); i++) {
+        QLabel* label = new QLabel();
+        label->setText(QString::fromStdString(sizes[i].getName()));
+
+        QSpinBox* spinBox = new QSpinBox();
+        spinBox->setMinimum(1);
+        spinBox->setMaximum(wsize.width());
+        spinBox->setValue(shape->getSizes()[i].getSize());
+
+        connect(spinBox, &QSpinBox::editingFinished, ui->widget, [spinBox, label, this]() {
+            ui->widget->changeShapeSize(spinBox->value(), label->text().toStdString());
+        });
+
+        ui->verticalLayout_3->addWidget(label);
+        ui->verticalLayout_3->addWidget(spinBox);
+    }
+}
+
+void MainWindow::onCircleButtonClicked() {
+    emit this->shapeButtonClicked("Circle");
+}
+
+void MainWindow::onEllipseButtonClicked() {
+    emit this->shapeButtonClicked("Ellipse");
+}
+
+void MainWindow::onRectangleButtonClicked() {
+    emit this->shapeButtonClicked("Rectangle");
+}
+
+void MainWindow::onSquareButtonClicked() {
+    emit this->shapeButtonClicked("Square");
+}
+
+void MainWindow::onTriangleButtonClicked() {
+    emit this->shapeButtonClicked("Triangle");
+}
+
+void MainWindow::onLineButtonClicked() {
+    emit this->shapeButtonClicked("Line");
+}
+
