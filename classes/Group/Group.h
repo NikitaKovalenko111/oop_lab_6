@@ -20,6 +20,8 @@ public:
     void changeColor(QColor color) override;
     void move(int dx, int dy) override;
     void draw(QPainter &painter) override;
+    bool isClicked(Point &point) override;
+    QRectF boundingRect() override;
 
     std::string getShapeName() override;
 

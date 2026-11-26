@@ -31,6 +31,7 @@ public slots:
     void changeShapeSize(int size, std::string sizeObjectName);
     void changeColor(QColor color);
     void updateMinSize();
+    void makeGroup();
 
 signals:
     void manySelected();

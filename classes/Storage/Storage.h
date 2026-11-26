@@ -24,10 +24,12 @@ public:
     void changeSelectedColor(QColor color);
     std::optional<QRectF> boundingRect();
 
+    void makeGroup();
+
     bool isSelectedAt(Point& pos);
 
     void add(Shape* shape);
-    void removeSelected();
+    void removeSelected(bool forGroup = false);
     void draw(QPainter &painter);
     void toggleSelection(Point& pos);
     void deselectAll();

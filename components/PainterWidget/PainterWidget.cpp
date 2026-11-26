@@ -255,6 +255,10 @@ int PainterWidget::getSelectedShapesCount() {
     return this->storage->getSelectedCount();
 }
 
+void PainterWidget::makeGroup() {
+    this->storage->makeGroup();
+}
+
 void PainterWidget::changeShapeSize(int size, std::string shapeObjectName) {
     if (this->storage->getSelectedShape() == nullptr) {
         std::vector<SizeObject> sizes = this->selectedShapeToCreate->getSizes();

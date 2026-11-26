@@ -24,6 +24,30 @@ void Group::draw(QPainter &painter) {
     }
 }
 
+bool Group::isClicked(Point &point) {
+    for (auto& shape : shapes) {
+        if (shape->isClicked(point)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+QRectF Group::boundingRect() {
+    QRectF rect;
+
+    for (auto& shape : shapes) {
+        rect = rect.united(shape->boundingRect());
+    }
+
+    return rect;
+}
+
+void Group::addShape(Shape *shape) {
+    this->shapes.push_back(shape);
+}
+
 Group::~Group() {
     for (auto& shape : shapes) {
         delete shape;

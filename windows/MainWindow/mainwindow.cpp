@@ -99,7 +99,16 @@ void MainWindow::showInputs(Shape* shape) {
 
     this->ui->verticalLayout_3->addWidget(button);
 
-    if (shape == nullptr || shape->getShapeName() == "Group") {
+    if (shape == nullptr) {
+        QPushButton* groupButton = new QPushButton("Сгруппировать");
+        this->ui->verticalLayout_3->addWidget(groupButton);
+
+        connect(groupButton, &QPushButton::clicked, ui->widget, &PainterWidget::makeGroup);
+
+        return;
+    }
+
+    if (shape->getShapeName() == "Group") {
         return;
     }
 

@@ -7,7 +7,9 @@
 #include <iostream>
 #include <stack>
 
+#include "classes/Group/Group.h"
 #include "classes/PrimitiveShape/PrimitiveShape.h"
+#include <QDebug>
 
 Storage::Storage() {
     std::vector<Shape *> shapes;
@@ -94,7 +96,7 @@ void Storage::deselectAll() {
     }
 }
 
-void Storage::removeSelected() {
+void Storage::removeSelected(bool forGroup) {
     std::vector<int> idxs;
 
     for (int i = 0; i < this->storage.size(); i++) {
@@ -106,7 +108,10 @@ void Storage::removeSelected() {
     std::sort(idxs.begin(), idxs.end(), std::greater<int>());
 
     for (int i = 0; i < idxs.size(); i++) {
-        delete this->storage[idxs[i]];
+        if (!forGroup) {
+            delete this->storage[idxs[i]];
+        }
+
         this->storage.erase(this->storage.begin() + idxs[i]);
     }
 }
@@ -154,6 +159,22 @@ Shape* Storage::getSelectedShape() {
             return this->storage[i];
         }
     }
+}
+
+void Storage::makeGroup() {
+    Group* group = new Group();
+
+    for (auto shape : this->storage) {
+        if (shape->getIsSelected()) {
+            group->addShape(shape);
+        }
+    }
+
+    qDebug() << "Group created";
+
+    this->removeSelected(true);
+
+    this->add(group);
 }
 
 void Storage::changeSize(Shape *shape, std::vector<float> sizes) {
