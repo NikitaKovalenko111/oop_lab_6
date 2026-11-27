@@ -6,6 +6,7 @@
 #include <QPainter>
 
 #include "classes/CCircle/CCircle.h"
+#include "classes/EditorShapeFactory/EditorShapeFactory.h"
 #include "classes/Ellipse/Ellipse.h"
 #include "classes/Line/Line.h"
 #include "classes/Rectangle/Rectangle.h"
@@ -158,21 +159,16 @@ void PainterWidget::mousePressEvent(QMouseEvent *event) {
         } else {
             Shape *sq;
 
-            if (this->getSelectedShapeToCreate()->getShapeName() == "Circle") {
-                sq = new CCircle(this->selectedShapeToCreate->getSizes()[0].getSize(), *point);
-            } else if (this->getSelectedShapeToCreate()->getShapeName() == "Square") {
-                sq = new Square(this->selectedShapeToCreate->getSizes()[0].getSize(), *point);
-            } else if (this->getSelectedShapeToCreate()->getShapeName() == "Ellipse") {
-                sq = new Ellipse(this->selectedShapeToCreate->getSizes()[0].getSize(), this->selectedShapeToCreate->getSizes()[1].getSize(), *point);
-            } else if (this->getSelectedShapeToCreate()->getShapeName() == "Line") {
-                sq = new Line(this->selectedShapeToCreate->getSizes()[0].getSize(), *point);
-            } else if (this->getSelectedShapeToCreate()->getShapeName() == "Rectangle") {
-                sq = new Rectangle(this->selectedShapeToCreate->getSizes()[0].getSize(), this->selectedShapeToCreate->getSizes()[1].getSize(), *point);
-            } else if (this->getSelectedShapeToCreate()->getShapeName() == "Triangle") {
-                sq = new Triangle(this->selectedShapeToCreate->getSizes()[0].getSize(), *point);
-            } else {
-                sq = nullptr;
+            std::vector<float> sizes(this->selectedShapeToCreate->getSizes().size());
+
+            for (int i = 0; i < this->selectedShapeToCreate->getSizes().size(); ++i) {
+                sizes[i] = this->selectedShapeToCreate->getSizes()[i].getSize();
             }
+
+            EditorShapeFactory factory(sizes, *point);
+
+            std::string type = this->getSelectedShapeToCreate()->getShapeName();
+            sq = factory.createShape(type);
 
             QRectF sqBox = sq->boundingRect();
 
@@ -216,21 +212,10 @@ void PainterWidget::changeShape(std::string shapeName) {
 
     Point* point = new Point(0, 0);
 
-    if (shapeName == "Circle") {
-        this->selectedShapeToCreate = new CCircle(40, *point);
-    } else if (shapeName == "Square") {
-        this->selectedShapeToCreate = new Square(40, *point);
-    } else if (shapeName == "Ellipse") {
-        this->selectedShapeToCreate = new Ellipse(40, 80, *point);
-    } else if (shapeName == "Line") {
-        this->selectedShapeToCreate = new Line(40, *point);
-    } else if (shapeName == "Rectangle") {
-        this->selectedShapeToCreate = new Rectangle(40, 80, *point);
-    } else if (shapeName == "Triangle") {
-        this->selectedShapeToCreate = new Triangle(40, *point);
-    } else {
-        this->selectedShapeToCreate = nullptr;
-    }
+    std::vector<float> sizes({ 40, 80 });
+    EditorShapeFactory factory(sizes, *point);
+
+    this->selectedShapeToCreate = factory.createShape(shapeName);
 
     delete point;
     emit noOneSelected();

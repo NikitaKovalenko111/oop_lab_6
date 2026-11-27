@@ -5,7 +5,6 @@
 
 #include "classes/Group/Group.h"
 #include "classes/PrimitiveShape/PrimitiveShape.h"
-#include <QDebug>
 
 Storage::Storage() {
     std::vector<Shape *> shapes;
