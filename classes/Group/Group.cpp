@@ -26,6 +26,13 @@ void Group::draw(QPainter &painter) {
     }
 }
 
+std::vector<Shape*> Group::extractShapes() {
+    std::vector<Shape*> result = shapes;
+    shapes.clear();
+
+    return result;
+}
+
 bool Group::isClicked(Point &point) {
     for (auto& shape : shapes) {
         if (shape->isClicked(point)) {

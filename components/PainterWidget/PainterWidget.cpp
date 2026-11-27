@@ -266,6 +266,14 @@ void PainterWidget::makeGroup() {
     setFocus();
 }
 
+void PainterWidget::ungroup() {
+    storage->ungroup();
+
+    emit manySelected();
+    update();
+    setFocus();
+}
+
 void PainterWidget::changeShapeSize(int size, std::string shapeObjectName) {
     if (this->storage->getSelectedShape() == nullptr) {
         std::vector<SizeObject> sizes = this->selectedShapeToCreate->getSizes();

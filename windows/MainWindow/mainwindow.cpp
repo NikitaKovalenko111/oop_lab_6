@@ -103,12 +103,21 @@ void MainWindow::showInputs(Shape* shape) {
         QPushButton* groupButton = new QPushButton("Сгруппировать");
         this->ui->verticalLayout_3->addWidget(groupButton);
 
+        QPushButton* ungroupButton = new QPushButton("Разгруппировать");
+        this->ui->verticalLayout_3->addWidget(ungroupButton);
+
+        connect(ungroupButton, &QPushButton::clicked, ui->widget, &PainterWidget::ungroup);
         connect(groupButton, &QPushButton::clicked, ui->widget, &PainterWidget::makeGroup);
 
         return;
     }
 
     if (shape->getShapeName() == "Group") {
+        QPushButton* ungroupButton = new QPushButton("Разгруппировать");
+        this->ui->verticalLayout_3->addWidget(ungroupButton);
+
+        connect(ungroupButton, &QPushButton::clicked, ui->widget, &PainterWidget::ungroup);
+
         return;
     }
 

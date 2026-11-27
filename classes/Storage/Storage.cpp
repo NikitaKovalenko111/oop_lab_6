@@ -1,10 +1,6 @@
-//
-// Created by nikit on 10/4/2026.
-//
 
 #include "Storage.h"
 
-#include <iostream>
 #include <stack>
 
 #include "classes/Group/Group.h"
@@ -179,6 +175,48 @@ void Storage::makeGroup() {
     group->select();
 
     add(group);
+}
+
+void Storage::ungroup() {
+    std::vector<Group*> groupsToRemove;
+    std::vector<Shape*> shapesToAdd;
+
+    for (auto& shape: storage) {
+        if (shape->getIsSelected()) {
+            Group* group = dynamic_cast<Group*>(shape);
+
+            if (group) {
+                std::vector<Shape*> shapes = group->extractShapes();
+
+                for (int i = 0; i < shapes.size(); i++) {
+                    shapesToAdd.push_back(shapes[i]);
+                }
+
+                groupsToRemove.push_back(group);
+            }
+        }
+    }
+
+    for (auto& group : groupsToRemove) {
+        this->extractExact(group);
+
+        delete group;
+    }
+
+    for (auto& shape : shapesToAdd) {
+        this->add(shape);
+        shape->select();
+    }
+}
+
+void Storage::extractExact(Shape *shape) {
+    for (int i = 0; i < this->storage.size(); i++) {
+        if (storage[i] == shape) {
+            this->storage.erase(this->storage.begin() + i);
+
+            return;
+        }
+    }
 }
 
 void Storage::changeSize(Shape *shape, std::vector<float> sizes) {

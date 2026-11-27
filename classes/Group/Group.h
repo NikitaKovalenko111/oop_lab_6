@@ -18,6 +18,8 @@ public:
     void addShape(Shape* shape);
     void deselectChildren();
 
+    std::vector<Shape*> extractShapes();
+
     void changeColor(QColor color) override;
     void move(int dx, int dy) override;
     void draw(QPainter &painter) override;

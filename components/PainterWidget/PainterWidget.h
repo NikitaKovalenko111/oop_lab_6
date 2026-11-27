@@ -32,6 +32,7 @@ public slots:
     void changeColor(QColor color);
     void updateMinSize();
     void makeGroup();
+    void ungroup();
 
 signals:
     void manySelected();

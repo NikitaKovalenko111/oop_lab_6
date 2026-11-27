@@ -25,11 +25,13 @@ public:
     std::optional<QRectF> boundingRect();
 
     void makeGroup();
+    void ungroup();
 
     bool isSelectedAt(Point& pos);
 
     void add(Shape* shape);
     void removeSelected(bool forGroup = false);
+    void extractExact(Shape* shape);
     void draw(QPainter &painter);
     void toggleSelection(Point& pos);
     void deselectAll();
