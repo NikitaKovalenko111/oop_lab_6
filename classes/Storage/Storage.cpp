@@ -162,25 +162,29 @@ Shape* Storage::getSelectedShape() {
 }
 
 void Storage::makeGroup() {
+    if (getSelectedCount() < 2)
+        return;
+
     Group* group = new Group();
 
-    for (auto shape : this->storage) {
+    for (auto shape : storage) {
         if (shape->getIsSelected()) {
             group->addShape(shape);
         }
     }
 
-    qDebug() << "Group created";
+    removeSelected(true);
 
-    this->removeSelected(true);
+    group->deselectChildren();
+    group->select();
 
-    this->add(group);
+    add(group);
 }
 
 void Storage::changeSize(Shape *shape, std::vector<float> sizes) {
     PrimitiveShape* prShape = dynamic_cast<PrimitiveShape*>(shape);
 
-    if (!prShape) {
+    if (prShape) {
         prShape->changeSize(sizes);
     }
 }

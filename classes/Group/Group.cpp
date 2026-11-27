@@ -20,7 +20,9 @@ std::string Group::getShapeName() {
 
 void Group::draw(QPainter &painter) {
     for (auto& shape : shapes) {
+        painter.save();
         shape->draw(painter);
+        painter.restore();
     }
 }
 
@@ -32,6 +34,12 @@ bool Group::isClicked(Point &point) {
     }
 
     return false;
+}
+
+void Group::deselectChildren() {
+    for (auto& shape : shapes) {
+        shape->deselect();
+    }
 }
 
 QRectF Group::boundingRect() {

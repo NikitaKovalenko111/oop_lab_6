@@ -256,7 +256,14 @@ int PainterWidget::getSelectedShapesCount() {
 }
 
 void PainterWidget::makeGroup() {
-    this->storage->makeGroup();
+    if (storage->getSelectedCount() < 2)
+        return;
+
+    storage->makeGroup();
+
+    emit oneSelected();
+    update();
+    setFocus();
 }
 
 void PainterWidget::changeShapeSize(int size, std::string shapeObjectName) {

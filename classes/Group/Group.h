@@ -16,6 +16,7 @@ public:
     Group();
 
     void addShape(Shape* shape);
+    void deselectChildren();
 
     void changeColor(QColor color) override;
     void move(int dx, int dy) override;
