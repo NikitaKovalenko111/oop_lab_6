@@ -47,7 +47,17 @@ Shape *EditorShapeFactory::loadShape(std::string &type, std::istream &stream) {
 
     shape = createShape(type, {40, 80}, baseCenter);
 
+    if (!shape) {
+        stream.setstate(std::ios::failbit);
+        return nullptr;
+    }
+
     shape->load(stream, *this);
+
+    if (stream.fail()) {
+        delete shape;
+        return nullptr;
+    }
 
     return shape;
 }

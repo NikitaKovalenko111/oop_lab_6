@@ -3,7 +3,7 @@
 #include <fstream>
 #include <string>
 
-#include "classes/EditorShapeFactory/EditorShapeFactory.h"
+#include "classes/ShapeFactory/ShapeFactory.h"
 
 Group::Group(): Shape() {}
 
@@ -43,7 +43,9 @@ void Group::load(std::istream &file, ShapeFactory& factory) {
 
         Shape* shape = factory.loadShape(type, file);
 
-        this->addShape(shape);
+        if (shape) {
+            this->addShape(shape);
+        }
     }
 }
 
