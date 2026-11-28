@@ -24,11 +24,13 @@ void PrimitiveShape::load(std::istream &stream, ShapeFactory& factory) {
     std::string colorName;
 
     for (auto& size: loadedSizes) {
-        stream >> size;
+        if (!(stream >> size)) {
+            return;
+        }
     }
 
-    stream >> colorName;
-    stream >> x >> y;
+    if (!(stream >> colorName >> x >> y))
+        return;
 
     Point center(x, y);
 

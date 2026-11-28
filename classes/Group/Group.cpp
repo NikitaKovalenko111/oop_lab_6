@@ -34,7 +34,10 @@ void Group::save(std::ofstream &file, int level) {
 void Group::load(std::istream &file, ShapeFactory& factory) {
     int size;
 
-    file >> size;
+    if (!(file >> size) || size < 0) {
+        file.setstate(std::ios::failbit);
+        return;
+    }
 
     for (int i = 0; i < size; i++) {
         std::string type;

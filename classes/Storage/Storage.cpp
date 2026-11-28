@@ -255,9 +255,10 @@ void Storage::load(std::ifstream &file) {
 
         shape = factory.loadShape(type, file);
 
-        if (shape) {
-            this->add(shape);
-        }
+        if (!shape)
+            return;
+
+        this->add(shape);
     }
 }
 
