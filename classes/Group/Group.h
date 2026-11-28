@@ -1,6 +1,3 @@
-//
-// Created by nikit on 11/26/2026.
-//
 
 #ifndef OOP_LAB_6_GROUP_H
 #define OOP_LAB_6_GROUP_H
@@ -21,6 +18,7 @@ public:
     std::vector<Shape*> extractShapes();
 
     void save(std::ofstream &file, int level) override;
+    std::vector<float> load(std::istringstream &file) override;
 
     void changeColor(QColor color) override;
     void move(int dx, int dy) override;

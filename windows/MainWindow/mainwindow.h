@@ -1,11 +1,8 @@
-//
-// Created by nikit on 10/6/2026.
-//
 
 #ifndef OOP_LAB_4_MAINWINDOW_H
 #define OOP_LAB_4_MAINWINDOW_H
 
-#include <QWidget>
+#include <QMainWindow>
 
 #include "classes/Storage/Storage.h"
 
@@ -18,7 +15,7 @@ namespace Ui {
 
 QT_END_NAMESPACE
 
-class MainWindow : public QWidget {
+class MainWindow : public QMainWindow {
     Q_OBJECT
 
 public:
@@ -47,6 +44,8 @@ private:
     void showInputs(Shape* shape);
     void deleteInputs();
     void shapeSizeReset();
+    void save();
+    void load(std::string path);
 
     void colorPickerClicked();
 };

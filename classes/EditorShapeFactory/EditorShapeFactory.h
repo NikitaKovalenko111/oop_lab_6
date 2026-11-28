@@ -13,6 +13,7 @@ public:
     EditorShapeFactory() = default;
 
     Shape* createShape(std::string& type, std::vector<float> sizes, Point& center) override;
+    Shape* loadShape(std::string &type, std::istringstream &stream) override;
 };
 
 

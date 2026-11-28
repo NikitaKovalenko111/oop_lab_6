@@ -27,6 +27,8 @@ public:
     ~Line();
 
 private:
+    void setPoints() override;
+
     Point p1;
     Point p2;
 };

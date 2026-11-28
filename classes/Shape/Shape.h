@@ -10,6 +10,8 @@
 
 #include "classes/SizeObject/SizeObject.h"
 
+#include <sstream>
+
 class Shape {
 public:
     virtual ~Shape() = 0;
@@ -22,6 +24,7 @@ public:
     virtual void changeColor(QColor color) = 0;
 
     virtual void save(std::ofstream& file, int level) = 0;
+    virtual void load(std::istringstream& stream) = 0;
 
     Shape() = default;
 

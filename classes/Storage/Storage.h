@@ -1,6 +1,3 @@
-//
-// Created by nikit on 10/4/2026.
-//
 
 #ifndef OOP_LAB_4_STORAGE_H
 #define OOP_LAB_4_STORAGE_H
@@ -25,6 +22,7 @@ public:
     std::optional<QRectF> boundingRect();
 
     void save(std::ofstream& file);
+    void load(std::ifstream& file);
 
     void makeGroup();
     void ungroup();

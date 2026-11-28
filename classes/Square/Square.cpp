@@ -12,6 +12,20 @@ Square::Square(float size, Point& p): p1(p.getX() - size / 2, p.getY() - size / 
   p4(p.getX() - size / 2, p.getY() + size / 2),
   PrimitiveShape({ SizeObject("Длина", size) }, p) {}
 
+void Square::setPoints() {
+    this->p1.setX(center.getX() - sizes[0].getSize() / 2);
+    this->p1.setY(center.getY() - sizes[0].getSize() / 2);
+
+    this->p2.setX(center.getX() + sizes[0].getSize() / 2);
+    this->p2.setY(center.getY() + sizes[0].getSize() / 2);
+
+    this->p3.setX(center.getX() + sizes[0].getSize() / 2);
+    this->p3.setY(center.getY() - sizes[0].getSize() / 2);
+
+    this->p4.setX(center.getX() - sizes[0].getSize() / 2);
+    this->p4.setY(center.getY() + sizes[0].getSize() / 2);
+}
+
 void Square::draw(QPainter &painter) {
     painter.setBrush(QBrush(this->color));
 

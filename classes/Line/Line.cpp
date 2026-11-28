@@ -8,6 +8,14 @@
 
 Line::Line(float length, Point& p): p1(p.getX()-(length/2), p.getY()), p2(p.getX()+(length/2), p.getY()), PrimitiveShape({ SizeObject("Длина", length) }, p) {}
 
+void Line::setPoints() {
+    p1.setX(this->center.getX()-(sizes[0].getSize()/2));
+    p1.setY(this->center.getY());
+
+    p2.setX(this->center.getX()+(sizes[0].getSize()/2));
+    p2.setY(this->center.getY());
+}
+
 void Line::draw(QPainter &painter) {
     painter.setPen(QPen(this->color));
 

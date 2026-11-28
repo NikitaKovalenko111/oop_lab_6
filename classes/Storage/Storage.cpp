@@ -7,6 +7,9 @@
 #include "classes/PrimitiveShape/PrimitiveShape.h"
 
 #include <fstream>
+#include <sstream>
+
+#include "classes/EditorShapeFactory/EditorShapeFactory.h"
 
 Storage::Storage() {
     std::vector<Shape *> shapes;
@@ -236,17 +239,23 @@ void Storage::changeSize(Shape *shape, std::vector<float> sizes) {
     }
 }
 
-Storage::~Storage() {
-    std::ofstream file;
+void Storage::load(std::ifstream &file) {
+    EditorShapeFactory factory;
 
-    file.open("./../save.txt");
+    while (!file.eof()) {
+        std::string line;
 
-    if (file.is_open()) {
-        this->save(file);
+        std::istringstream iss(line);
+
+        std::string type;
+
+        iss >> type;
+
+        factory.createShape(type, );
     }
+}
 
-    file.close();
-
+Storage::~Storage() {
     for (int i = 0; i < this->storage.size(); i++) {
         delete this->storage[i];
     }

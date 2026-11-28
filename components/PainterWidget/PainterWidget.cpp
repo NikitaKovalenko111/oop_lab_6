@@ -24,6 +24,10 @@ PainterWidget::PainterWidget(QWidget *parent) : QWidget(parent) {
     delete point;
 }
 
+void PainterWidget::load(std::ifstream &file) {
+    this->storage->load(file);
+}
+
 void PainterWidget::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
 
@@ -210,22 +214,23 @@ void PainterWidget::changeColor(QColor color) {
 }
 
 void PainterWidget::changeShape(std::string shapeName) {
-    this->storage->deselectAll();
-    delete this->selectedShapeToCreate;
+    Point point(0, 0);
 
-    Point* point = new Point(0, 0);
-
-    std::vector<float> sizes({ 40, 80 });
     EditorShapeFactory factory;
 
-    Shape* shape = factory.createShape(shapeName, sizes, *point);
-    PrimitiveShape* prShape = dynamic_cast<PrimitiveShape*>(shape);
+    Shape* shape = factory.createShape(shapeName, {40, 80}, point);
+    auto* prShape = dynamic_cast<PrimitiveShape*>(shape);
 
-    if (prShape) {
-        this->selectedShapeToCreate = prShape;
+    if (!prShape) {
+        delete shape;
+        return;
     }
 
-    delete point;
+    storage->deselectAll();
+
+    delete selectedShapeToCreate;
+    selectedShapeToCreate = prShape;
+
     emit noOneSelected();
     update();
 }
@@ -323,22 +328,10 @@ void PainterWidget::changeShapeSize(int size, std::string shapeObjectName) {
 }
 
 void PainterWidget::save(std::ofstream &file) {
-    file << "\n";
-
-    this->selectedShapeToCreate->save(file, 0);
+    this->storage->save(file);
 }
 
 PainterWidget::~PainterWidget() {
-    std::ofstream file;
-
-    file.open("./../save.txt", std::ofstream::out | std::ofstream::app);
-
-    if (file.is_open()) {
-        this->save(file);
-    }
-
-    file.close();
-
     delete this->selectedShapeToCreate;
     delete this->clickedPoint;
 }

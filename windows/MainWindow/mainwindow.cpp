@@ -1,20 +1,38 @@
 
 #include "mainwindow.h"
+
+#include <fstream>
+
 #include "ui_mainwindow.h"
 #include <QLabel>
 #include <QPushButton>
 #include <QSpinBox>
 #include <QColorDialog>
+#include <QMenuBar>
 
 #include "components/PainterWidget/PainterWidget.h"
 
-MainWindow::MainWindow(QWidget *parent) : QWidget(parent), ui(new Ui::MainWindow) {
+MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWindow) {
     Storage* storage = new Storage();
 
     this->storage = storage;
 
-    ui->setupUi(this);
-    layout()->setSizeConstraint(QLayout::SetMinimumSize);
+    QWidget *central = new QWidget(this);
+    ui->setupUi(central);
+
+    ui->widget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    ui->widget->setMinimumSize(400, 300);
+
+    resize(900, 600);
+
+    setCentralWidget(central);
+
+    QMenuBar *bar = new QMenuBar(this);
+    setMenuBar(bar);
+
+    QMenu *fileMenu = bar->addMenu("Файл");
+    QAction *saveAction = fileMenu->addAction("Сохранить");
+    connect(saveAction, &QAction::triggered, this, &MainWindow::save);
 
     connect(ui->widget, &PainterWidget::shapeSizeReseted, this, &MainWindow::shapeSizeReset);
     connect(this, &MainWindow::shapeButtonClicked, ui->widget, &PainterWidget::changeShape);
@@ -37,6 +55,20 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent), ui(new Ui::MainWindow
     connect(ui->pushButton_6, &QPushButton::clicked, this, &MainWindow::onEllipseButtonClicked);
 
     ui->widget->setStorage(storage);
+}
+
+void MainWindow::load(std::string path) {
+
+}
+
+void MainWindow::save() {
+    std::ofstream file;
+
+    file.open("./../save.txt");
+
+    if (file.is_open()) {
+        this->ui->widget->save(file);
+    }
 }
 
 Storage *MainWindow::getStorage() {

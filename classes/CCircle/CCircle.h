@@ -20,6 +20,7 @@ class CCircle: public PrimitiveShape {
     bool isClicked(Point& point) override;
 
     void changeSize(std::vector<float> sizes) override;
+    void load(std::istringstream& stream) override;
 
     QRectF boundingRect() override;
 

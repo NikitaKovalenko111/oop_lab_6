@@ -29,6 +29,8 @@ public:
 
     virtual std::vector<SizeObject> getSizes();
 protected:
+    virtual void setPoints();
+
     QColor color = QColor("red");
     std::vector<SizeObject> sizes;
     Point center;

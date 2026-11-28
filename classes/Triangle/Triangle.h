@@ -29,6 +29,8 @@ public:
     ~Triangle();
 
 private:
+    void setPoints() override;
+
     Point p1;
     Point p2;
     Point p3;

@@ -24,6 +24,9 @@ public:
 
     int getSelectedShapesCount();
 
+    void save(std::ofstream& file);
+    void load(std::ifstream& file);
+
     explicit PainterWidget(QWidget *parent = nullptr);
 
 public slots:
@@ -50,8 +53,6 @@ private:
     bool isDragging = false;
 
     bool isFit(QRectF rect);
-
-    void save(std::ofstream& file);
 
     ~PainterWidget();
 

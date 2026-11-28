@@ -8,6 +8,17 @@ p2(p.getX()-(size/2), p.getY()+((sqrt(3)*size)/6)),
 p3(p.getX()+(size/2), p.getY()+((sqrt(3)*size)/6)),
 PrimitiveShape({ SizeObject("Длина", size) }, p) {}
 
+void Triangle::setPoints() {
+    this->p1.setX(center.getX());
+    this->p1.setY(center.getY()-((sqrt(3)*sizes[0].getSize())/3));
+
+    this->p2.setX(center.getX()-(sizes[0].getSize()/2));
+    this->p2.setY(center.getY()+((sqrt(3)*sizes[0].getSize())/6));
+
+    this->p3.setX(center.getX()+(sizes[0].getSize()/2));
+    this->p3.setY(center.getY()+((sqrt(3)*sizes[0].getSize())/6));
+}
+
 void Triangle::draw(QPainter &painter) {
     painter.setBrush(QBrush(this->color));
 
