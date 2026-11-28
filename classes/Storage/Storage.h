@@ -36,6 +36,8 @@ public:
     void toggleSelection(Point& pos);
     void deselectAll();
 
+    void clear();
+
     void changeSize(Shape* shape, std::vector<float> sizes);
 
     Shape* getSelectedShape();

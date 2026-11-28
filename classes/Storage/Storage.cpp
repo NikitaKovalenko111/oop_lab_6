@@ -7,7 +7,6 @@
 #include "classes/PrimitiveShape/PrimitiveShape.h"
 
 #include <fstream>
-#include <sstream>
 
 #include "classes/EditorShapeFactory/EditorShapeFactory.h"
 
@@ -240,6 +239,8 @@ void Storage::changeSize(Shape *shape, std::vector<float> sizes) {
 }
 
 void Storage::load(std::ifstream &file) {
+    this->clear();
+
     EditorShapeFactory factory;
 
     int count;
@@ -256,6 +257,14 @@ void Storage::load(std::ifstream &file) {
 
         this->add(shape);
     }
+}
+
+void Storage::clear() {
+    for (int i = 0; i < this->storage.size(); i++) {
+        delete this->storage[i];
+    }
+
+    storage.clear();
 }
 
 Storage::~Storage() {

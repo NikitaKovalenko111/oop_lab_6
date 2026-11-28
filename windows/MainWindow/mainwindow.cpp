@@ -9,6 +9,7 @@
 #include <QSpinBox>
 #include <QColorDialog>
 #include <QMenuBar>
+#include <QFileDialog>
 
 #include "components/PainterWidget/PainterWidget.h"
 
@@ -31,9 +32,10 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     setMenuBar(bar);
 
     QMenu *fileMenu = bar->addMenu("Файл");
+    QAction *loadAction = fileMenu->addAction("Открыть");
     QAction *saveAction = fileMenu->addAction("Сохранить");
     connect(saveAction, &QAction::triggered, this, &MainWindow::save);
-
+    connect(loadAction, &QAction::triggered, this, &MainWindow::load);
     connect(ui->widget, &PainterWidget::shapeSizeReseted, this, &MainWindow::shapeSizeReset);
     connect(this, &MainWindow::shapeButtonClicked, ui->widget, &PainterWidget::changeShape);
     connect(this, &MainWindow::shapeColorChanged, ui->widget, &PainterWidget::changeColor);
@@ -55,27 +57,43 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     connect(ui->pushButton_6, &QPushButton::clicked, this, &MainWindow::onEllipseButtonClicked);
 
     ui->widget->setStorage(storage);
-
-    this->load("./../save.txt");
 }
 
-void MainWindow::load(std::string path) {
-    std::ifstream file(path);
+void MainWindow::load() {
+    QString fileName = QFileDialog::getOpenFileName(
+        this,
+        tr("Открыть файл"),
+        QDir::homePath(),
+        tr("Текстовые файлы (*.txt);;Все файлы (*.*)")
+    );
 
-    if (file.is_open()) {
-        this->ui->widget->load(file);
+    if (!fileName.isEmpty()) {
+        std::ifstream file(fileName.toStdString());
+
+        if (file.is_open()) {
+            this->ui->widget->load(file);
+        }
+
+        file.close();
     }
-
-    file.close();
 }
 
 void MainWindow::save() {
-    std::ofstream file;
+    QString savePath = QFileDialog::getSaveFileName(
+        this,
+        tr("Сохранить файл как"),
+        QDir::homePath() + "/save.txt",
+        tr("Текстовые файлы (*.txt);;All Files (*)")
+    );
 
-    file.open("./../save.txt");
+    if (!savePath.isEmpty()) {
+        std::ofstream file;
 
-    if (file.is_open()) {
-        this->ui->widget->save(file);
+        file.open(savePath.toStdString());
+
+        if (file.is_open()) {
+            this->ui->widget->save(file);
+        }
     }
 }
 

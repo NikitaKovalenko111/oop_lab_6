@@ -45,7 +45,7 @@ private:
     void deleteInputs();
     void shapeSizeReset();
     void save();
-    void load(std::string path);
+    void load();
 
     void colorPickerClicked();
 };
