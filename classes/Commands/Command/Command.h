@@ -1,0 +1,17 @@
+
+#ifndef OOP_LAB_6_COMMAND_H
+#define OOP_LAB_6_COMMAND_H
+#include "classes/Shape/Shape.h"
+
+
+class Command {
+public:
+    virtual void execute(Shape* selection) = 0;
+    virtual void unexecute() = 0;
+
+    virtual Command* clone() = 0;
+    virtual ~Command() {}
+};
+
+
+#endif //OOP_LAB_6_COMMAND_H
