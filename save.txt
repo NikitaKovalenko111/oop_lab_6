@@ -1,5 +1,0 @@
-4
-Circle 40 #ff0000 221 337
-Circle 40 #ff0000 421 214
-Ellipse 40 80 #55ffff 573 317
-Circle 40 #ff0000 210 434

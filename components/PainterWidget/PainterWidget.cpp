@@ -26,6 +26,12 @@ PainterWidget::PainterWidget(QWidget *parent) : QWidget(parent) {
 
 void PainterWidget::load(std::ifstream &file) {
     this->storage->load(file);
+
+    isDragging = false;
+
+    updateMinSize();
+    emit noOneSelected();
+    update();
 }
 
 void PainterWidget::paintEvent(QPaintEvent *event) {
@@ -37,8 +43,8 @@ void PainterWidget::paintEvent(QPaintEvent *event) {
 }
 
 void PainterWidget::updateMinSize() {
-    int minWidth = 1;
-    int minHeight = 1;
+    int minWidth = 400;
+    int minHeight = 300;
 
     for (int i = 0; i < storage->size(); i++) {
         QRectF rect = storage->getByIdx(i)->boundingRect();

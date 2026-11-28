@@ -75,6 +75,8 @@ void PrimitiveShape::changeSize(std::vector<float> sizes) {
     for (int i = 0; i < sizes.size(); i++) {
         this->sizes[i].setSize(sizes[i]);
     }
+
+    this->setPoints();
 }
 
 PrimitiveShape::~PrimitiveShape() {}

@@ -38,8 +38,6 @@ std::string CCircle::getShapeName() {
 
 void CCircle::changeSize(std::vector<float> sizes) {
     this->sizes[0].setSize(sizes[0]);
-
-    this->setPoints();
 }
 
 CCircle::~CCircle() {}
