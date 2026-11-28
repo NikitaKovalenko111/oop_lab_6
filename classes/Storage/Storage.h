@@ -29,6 +29,8 @@ public:
 
     bool isSelectedAt(Point& pos);
 
+    std::vector<Shape*> getSelectedShapes();
+
     void add(Shape* shape);
     void removeSelected(bool forGroup = false);
     void extractExact(Shape* shape);

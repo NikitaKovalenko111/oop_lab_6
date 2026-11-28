@@ -7,12 +7,12 @@
 
 class AddCommand: public Command {
 private:
-    Shape* selection = nullptr;
+    std::vector<Shape*> selection;
     Storage* storage;
 public:
     AddCommand(Storage* storage);
 
-    virtual void execute(Shape *selection);
+    virtual void execute(std::vector<Shape*> selection);
     virtual void unexecute();
 
     virtual Command *clone();

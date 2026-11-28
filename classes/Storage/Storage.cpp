@@ -265,6 +265,18 @@ void Storage::load(std::ifstream &file) {
     }
 }
 
+std::vector<Shape*> Storage::getSelectedShapes() {
+    std::vector<Shape*> shapes;
+
+    for (int i = 0; i < this->storage.size(); i++) {
+        if (this->storage[i]->getIsSelected()) {
+            shapes.push_back(this->storage[i]);
+        }
+    }
+
+    return shapes;
+}
+
 void Storage::clear() {
     for (int i = 0; i < this->storage.size(); i++) {
         delete this->storage[i];

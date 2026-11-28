@@ -8,6 +8,7 @@
 #include <QWidget>
 #include <QPaintEvent>
 
+#include "classes/CommandManager/CommandManager.h"
 #include "classes/Point/Point.h"
 #include "classes/PrimitiveShape/PrimitiveShape.h"
 #include "classes/Storage/Storage.h"
@@ -18,6 +19,7 @@ class PainterWidget : public QWidget {
 
 public:
     void setStorage(Storage *storage);
+    void setManager(CommandManager *commandManager);
 
     Shape* getSelectedShape();
     Shape* getSelectedShapeToCreate();
@@ -49,6 +51,7 @@ private:
     Qt::Key pressedKey = Qt::Key();
     PrimitiveShape* selectedShapeToCreate = nullptr;
     QPointF previousPressedPoint;
+    CommandManager* commandManager = nullptr;
 
     bool isDragging = false;
 

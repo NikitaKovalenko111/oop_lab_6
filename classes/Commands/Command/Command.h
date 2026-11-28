@@ -6,7 +6,7 @@
 
 class Command {
 public:
-    virtual void execute(Shape* selection) = 0;
+    virtual void execute(std::vector<Shape*> selection) = 0;
     virtual void unexecute() = 0;
 
     virtual Command* clone() = 0;

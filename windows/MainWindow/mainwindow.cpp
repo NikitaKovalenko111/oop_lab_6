@@ -11,11 +11,14 @@
 #include <QMenuBar>
 #include <QFileDialog>
 
+#include "classes/CommandManager/CommandManager.h"
 #include "components/PainterWidget/PainterWidget.h"
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWindow) {
     Storage* storage = new Storage();
+    CommandManager* cmdManager = new CommandManager();
 
+    this->commandManager = cmdManager;
     this->storage = storage;
 
     QWidget *central = new QWidget(this);
@@ -27,6 +30,11 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     resize(900, 600);
 
     setCentralWidget(central);
+
+    cmdManager->setUpdateFunction([this]() {
+        ui->widget->updateMinSize();
+        ui->widget->update();
+    });
 
     QMenuBar *bar = new QMenuBar(this);
     setMenuBar(bar);
@@ -57,6 +65,13 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     connect(ui->pushButton_6, &QPushButton::clicked, this, &MainWindow::onEllipseButtonClicked);
 
     ui->widget->setStorage(storage);
+    ui->widget->setManager(cmdManager);
+}
+
+void MainWindow::keyPressEvent(QKeyEvent *event) {
+    if (event->key() == Qt::Key_Z && event->modifiers() == Qt::ControlModifier) {
+        this->commandManager->undoCommand();
+    }
 }
 
 void MainWindow::load() {

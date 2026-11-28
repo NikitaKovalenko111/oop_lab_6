@@ -4,6 +4,7 @@
 
 #include <QMainWindow>
 
+#include "classes/CommandManager/CommandManager.h"
 #include "classes/Storage/Storage.h"
 
 
@@ -34,6 +35,8 @@ private:
     Storage* storage;
     QColor selectedColor = QColor("red");
 
+    CommandManager* commandManager;
+
     void onCircleButtonClicked();
     void onSquareButtonClicked();
     void onTriangleButtonClicked();
@@ -48,6 +51,9 @@ private:
     void load();
 
     void colorPickerClicked();
+
+protected:
+    void keyPressEvent(QKeyEvent *event) override;
 };
 
 

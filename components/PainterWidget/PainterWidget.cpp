@@ -8,6 +8,9 @@
 
 #include <fstream>
 
+#include "classes/Commands/AddCommand/AddCommand.h"
+#include "classes/Commands/DeleteCommand/DeleteCommand.h"
+
 PainterWidget::PainterWidget(QWidget *parent) : QWidget(parent) {
     this->setFocusPolicy(Qt::StrongFocus);
 
@@ -60,15 +63,26 @@ void PainterWidget::setStorage(Storage *storage) {
     this->storage = storage;
 }
 
+void PainterWidget::setManager(CommandManager *commandManager) {
+    this->commandManager = commandManager;
+}
+
 void PainterWidget::keyPressEvent(QKeyEvent *event) {
+    if (event->key() == Qt::Key_Z && event->modifiers() == Qt::ControlModifier) {
+        this->commandManager->undoCommand();
+
+        return;
+    }
+
     if (event->key() == Qt::Key_Delete) {
-        this->storage->removeSelected();
+        DeleteCommand *deleteCommand = new DeleteCommand(this->storage);
+
+        std::vector<Shape*> selectedShapes = this->storage->getSelectedShapes();
+
+        this->commandManager->executeCommand(deleteCommand, selectedShapes);
+
         this->isDragging = false;
-
-        updateMinSize();
-
         emit noOneSelected();
-        update();
     }
 
     int dx = 0;
@@ -192,7 +206,10 @@ void PainterWidget::mousePressEvent(QMouseEvent *event) {
 
             sq->changeColor(this->selectedShapeToCreate->getColor());
 
-            this->storage->add(sq);
+            AddCommand* addCmd = new AddCommand(storage);
+
+            this->commandManager->executeCommand(addCmd, {sq});
+
             updateMinSize();
         }
 

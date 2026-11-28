@@ -3,19 +3,23 @@
 
 AddCommand::AddCommand(Storage* storage): storage(storage) {}
 
-void AddCommand::execute(Shape* shape) {
-    this->selection = shape;
+void AddCommand::execute(std::vector<Shape*> selection) {
+    this->selection = selection;
 
-    if (this->selection) {
-        this->storage->add(shape);
+    if (this->selection.size() > 0) {
+        for (auto& shape: this->selection) {
+            this->storage->add(shape);
+        }
     }
 }
 
 void AddCommand::unexecute() {
-    if (this->selection) {
-        this->storage->extractExact(this->selection);
+    if (this->selection.size() > 0) {
+        for (auto& shape: this->selection) {
+            this->storage->extractExact(shape);
 
-        delete this->selection;
+            delete shape;
+        }
     }
 }
 
