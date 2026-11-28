@@ -12,6 +12,8 @@
 
 #include <sstream>
 
+class ShapeFactory;
+
 class Shape {
 public:
     virtual ~Shape() = 0;
@@ -24,7 +26,7 @@ public:
     virtual void changeColor(QColor color) = 0;
 
     virtual void save(std::ofstream& file, int level) = 0;
-    virtual void load(std::istringstream& stream) = 0;
+    virtual void load(std::istream& stream, ShapeFactory& factory) = 0;
 
     Shape() = default;
 

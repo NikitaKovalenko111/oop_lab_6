@@ -41,36 +41,13 @@ Shape *EditorShapeFactory::createShape(std::string &type, std::vector<float> siz
     return nullptr;
 }
 
-Shape *EditorShapeFactory::loadShape(std::string &type, std::istringstream &stream) {
+Shape *EditorShapeFactory::loadShape(std::string &type, std::istream &stream) {
     Shape* shape;
+    Point baseCenter(0, 0);
 
-    if (type == "Circle") {
-        shape = new CCircle();
-    }
+    shape = createShape(type, {40, 80}, baseCenter);
 
-    if (type == "Square") {
-        shape = new Square(sizes[0], center);
-    }
+    shape->load(stream, *this);
 
-    if (type == "Ellipse") {
-        shape = new Ellipse(sizes[0], sizes[1], center);
-    }
-
-    if (type == "Line") {
-        shape = new Line(sizes[0], center);
-    }
-
-    if (type == "Rectangle") {
-        shape = new Rectangle(sizes[0], sizes[1], center);
-    }
-
-    if (type == "Triangle") {
-        shape = new Triangle(sizes[0], center);
-    }
-
-    if (type == "Group") {
-        shape = new Group();
-    }
-
-    return nullptr;
+    return shape;
 }

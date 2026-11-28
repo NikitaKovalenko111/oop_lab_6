@@ -1,6 +1,3 @@
-//
-// Created by nikit on 10/22/2026.
-//
 
 #include "Square.h"
 

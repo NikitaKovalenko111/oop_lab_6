@@ -3,6 +3,8 @@
 #include <fstream>
 #include <string>
 
+#include "classes/EditorShapeFactory/EditorShapeFactory.h"
+
 Group::Group(): Shape() {}
 
 void Group::move(int dx, int dy) {
@@ -26,6 +28,22 @@ void Group::save(std::ofstream &file, int level) {
 
     for (auto& shape : shapes) {
         shape->save(file, level + 1);
+    }
+}
+
+void Group::load(std::istream &file, ShapeFactory& factory) {
+    int size;
+
+    file >> size;
+
+    for (int i = 0; i < size; i++) {
+        std::string type;
+
+        file >> type;
+
+        Shape* shape = factory.loadShape(type, file);
+
+        this->addShape(shape);
     }
 }
 

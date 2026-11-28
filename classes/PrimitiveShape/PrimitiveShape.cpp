@@ -18,6 +18,29 @@ Point PrimitiveShape::getCenter() {
     return this->center;
 }
 
+void PrimitiveShape::load(std::istream &stream, ShapeFactory& factory) {
+    std::vector<float> loadedSizes(sizes.size());
+    float x, y;
+    std::string colorName;
+
+    for (auto& size: loadedSizes) {
+        stream >> size;
+    }
+
+    stream >> colorName;
+    stream >> x >> y;
+
+    Point center(x, y);
+
+    QColor color = QColor::fromString(colorName);
+
+    this->center.setX(center.getX());
+    this->center.setY(center.getY());
+
+    this->changeColor(color);
+    this->changeSize(loadedSizes);
+}
+
 void PrimitiveShape::move(int dx, int dy) {
     this->center.setX(this->center.getX() + dx);
     this->center.setY(this->center.getY() + dy);

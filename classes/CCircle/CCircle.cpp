@@ -15,27 +15,6 @@ void CCircle::move(int dx, int dy) {
     PrimitiveShape::move(dx, dy);
 }
 
-void CCircle::load(std::istringstream &stream) {
-    float radius, x, y;
-    std::string colorName;
-
-    stream >> radius;
-    stream >> x >> y;
-    stream >> colorName;
-
-    Point center(x, y);
-
-    QColor color = QColor::fromString(colorName);
-
-    this->center.setX(center.getX());
-    this->center.setY(center.getY());
-    this->color = color;
-
-    this->sizes.push_back({ "Радиус", radius });
-
-    this->setPoints();
-}
-
 QRectF CCircle::boundingRect() {
     float radius = this->sizes[0].getSize();
 
@@ -59,6 +38,8 @@ std::string CCircle::getShapeName() {
 
 void CCircle::changeSize(std::vector<float> sizes) {
     this->sizes[0].setSize(sizes[0]);
+
+    this->setPoints();
 }
 
 CCircle::~CCircle() {}

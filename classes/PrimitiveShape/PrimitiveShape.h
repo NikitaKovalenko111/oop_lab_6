@@ -20,6 +20,7 @@ public:
     PrimitiveShape(std::vector<SizeObject> sizes, Point& center);
 
     void save(std::ofstream& file, int level) override;
+    void load(std::istream &stream, ShapeFactory& factory) override;
 
     QColor getColor();
 
@@ -29,7 +30,7 @@ public:
 
     virtual std::vector<SizeObject> getSizes();
 protected:
-    virtual void setPoints();
+    virtual void setPoints() {}
 
     QColor color = QColor("red");
     std::vector<SizeObject> sizes;

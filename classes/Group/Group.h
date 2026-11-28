@@ -18,7 +18,7 @@ public:
     std::vector<Shape*> extractShapes();
 
     void save(std::ofstream &file, int level) override;
-    std::vector<float> load(std::istringstream &file) override;
+    void load(std::istream &file, ShapeFactory& factory) override;
 
     void changeColor(QColor color) override;
     void move(int dx, int dy) override;

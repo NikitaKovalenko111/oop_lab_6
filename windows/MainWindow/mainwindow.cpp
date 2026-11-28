@@ -55,10 +55,18 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     connect(ui->pushButton_6, &QPushButton::clicked, this, &MainWindow::onEllipseButtonClicked);
 
     ui->widget->setStorage(storage);
+
+    this->load("./../save.txt");
 }
 
 void MainWindow::load(std::string path) {
+    std::ifstream file(path);
 
+    if (file.is_open()) {
+        this->ui->widget->load(file);
+    }
+
+    file.close();
 }
 
 void MainWindow::save() {

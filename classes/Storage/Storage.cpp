@@ -242,16 +242,19 @@ void Storage::changeSize(Shape *shape, std::vector<float> sizes) {
 void Storage::load(std::ifstream &file) {
     EditorShapeFactory factory;
 
-    while (!file.eof()) {
-        std::string line;
+    int count;
 
-        std::istringstream iss(line);
+    file >> count;
 
+    for (int i = 0; i < count; i++) {
+        Shape* shape;
         std::string type;
 
-        iss >> type;
+        file >> type;
 
-        factory.createShape(type, );
+        shape = factory.loadShape(type, file);
+
+        this->add(shape);
     }
 }
 

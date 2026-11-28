@@ -1,6 +1,3 @@
-//
-// Created by nikit on 10/24/2026.
-//
 
 #include "Line.h"
 

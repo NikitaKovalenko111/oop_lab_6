@@ -18,8 +18,6 @@ public:
 
     void changeSize(std::vector<float> sizes) override;
 
-    мщшв
-
     QRectF boundingRect() override;
 
     void move(int dx, int dy) override;
