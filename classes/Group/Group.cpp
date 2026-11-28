@@ -46,9 +46,10 @@ void Group::load(std::istream &file, ShapeFactory& factory) {
 
         Shape* shape = factory.loadShape(type, file);
 
-        if (shape) {
-            this->addShape(shape);
-        }
+        if (!shape)
+            return;
+
+        this->addShape(shape);
     }
 }
 

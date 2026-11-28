@@ -245,7 +245,10 @@ void Storage::load(std::ifstream &file) {
 
     int count;
 
-    file >> count;
+    if (!(file >> count) || count < 0) {
+        file.setstate(std::ios::failbit);
+        return;
+    }
 
     for (int i = 0; i < count; i++) {
         Shape* shape;
