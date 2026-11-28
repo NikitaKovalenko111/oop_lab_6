@@ -7,7 +7,7 @@ class ShapeFactory {
 public:
     ShapeFactory() = default;
 
-    virtual PrimitiveShape* createShape(std::string& type) = 0;
+    virtual Shape* createShape(std::string& type, std::vector<float> sizes, Point& center) = 0;
 
     virtual ~ShapeFactory() = default;
 };

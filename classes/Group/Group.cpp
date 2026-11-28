@@ -1,4 +1,9 @@
+
 #include "Group.h"
+#include <fstream>
+#include <string>
+
+#include "classes/PrimitiveShape/PrimitiveShape.h"
 
 Group::Group(): Shape() {}
 
@@ -11,6 +16,26 @@ void Group::move(int dx, int dy) {
 void Group::changeColor(QColor color) {
     for (auto& shape : shapes) {
         shape->changeColor(color);
+    }
+}
+
+void Group::save(std::ofstream &file, int level) {
+    for (int i = 0; i < level; i++) {
+        file << "\t";
+    }
+
+    file << "Group" << " " << this->shapes.size() << "\n";
+
+    for (auto& shape : shapes) {
+        if (shape->getShapeName() == "Group") {
+            Group* group = dynamic_cast<Group*>(shape);
+
+            group->save(file, level + 1);
+        } else {
+            PrimitiveShape* prShape = dynamic_cast<PrimitiveShape*>(shape);
+
+            prShape->save(file, level + 1);
+        }
     }
 }
 

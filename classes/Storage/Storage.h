@@ -24,6 +24,8 @@ public:
     void changeSelectedColor(QColor color);
     std::optional<QRectF> boundingRect();
 
+    void save(std::ofstream& file);
+
     void makeGroup();
     void ungroup();
 

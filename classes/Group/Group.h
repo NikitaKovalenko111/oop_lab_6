@@ -20,6 +20,8 @@ public:
 
     std::vector<Shape*> extractShapes();
 
+    void save(std::ofstream &file, int level) override;
+
     void changeColor(QColor color) override;
     void move(int dx, int dy) override;
     void draw(QPainter &painter) override;

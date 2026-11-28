@@ -19,6 +19,8 @@ public:
 
     PrimitiveShape(std::vector<SizeObject> sizes, Point& center);
 
+    void save(std::ofstream& file, int level) override;
+
     QColor getColor();
 
     void changeColor(QColor color) override;

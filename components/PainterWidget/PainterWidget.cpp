@@ -1,25 +1,25 @@
-//
-// Created by nikit on 10/6/2026.
-//
 
 #include "PainterWidget.h"
 #include <QPainter>
 
 #include "classes/CCircle/CCircle.h"
 #include "classes/EditorShapeFactory/EditorShapeFactory.h"
-#include "classes/Ellipse/Ellipse.h"
-#include "classes/Line/Line.h"
-#include "classes/Rectangle/Rectangle.h"
-#include "classes/Square/Square.h"
 #include "classes/Storage/Storage.h"
-#include "classes/Triangle/Triangle.h"
+
+#include <fstream>
 
 PainterWidget::PainterWidget(QWidget *parent) : QWidget(parent) {
     this->setFocusPolicy(Qt::StrongFocus);
 
     Point *point = new Point(0, 0);
 
-    this->selectedShapeToCreate = new CCircle(40, *point);
+    EditorShapeFactory factory;
+
+    std::string type = "Circle";
+    Shape* shape = factory.createShape(type, {40}, *point);
+    PrimitiveShape* prShape = dynamic_cast<PrimitiveShape*>(shape);
+
+    this->selectedShapeToCreate = prShape;
 
     delete point;
 }
@@ -165,10 +165,13 @@ void PainterWidget::mousePressEvent(QMouseEvent *event) {
                 sizes[i] = this->selectedShapeToCreate->getSizes()[i].getSize();
             }
 
-            EditorShapeFactory factory(sizes, *point);
+            EditorShapeFactory factory;
 
             std::string type = this->getSelectedShapeToCreate()->getShapeName();
-            sq = factory.createShape(type);
+            sq = factory.createShape(type, sizes, *point);
+
+            if (!sq)
+                return;
 
             QRectF sqBox = sq->boundingRect();
 
@@ -213,9 +216,14 @@ void PainterWidget::changeShape(std::string shapeName) {
     Point* point = new Point(0, 0);
 
     std::vector<float> sizes({ 40, 80 });
-    EditorShapeFactory factory(sizes, *point);
+    EditorShapeFactory factory;
 
-    this->selectedShapeToCreate = factory.createShape(shapeName);
+    Shape* shape = factory.createShape(shapeName, sizes, *point);
+    PrimitiveShape* prShape = dynamic_cast<PrimitiveShape*>(shape);
+
+    if (prShape) {
+        this->selectedShapeToCreate = prShape;
+    }
 
     delete point;
     emit noOneSelected();
@@ -314,7 +322,23 @@ void PainterWidget::changeShapeSize(int size, std::string shapeObjectName) {
     }
 }
 
+void PainterWidget::save(std::ofstream &file) {
+    file << "\n";
+
+    this->selectedShapeToCreate->save(file, 0);
+}
+
 PainterWidget::~PainterWidget() {
+    std::ofstream file;
+
+    file.open("./../save.txt", std::ofstream::out | std::ofstream::app);
+
+    if (file.is_open()) {
+        this->save(file);
+    }
+
+    file.close();
+
     delete this->selectedShapeToCreate;
     delete this->clickedPoint;
 }

@@ -21,6 +21,8 @@ public:
 
     virtual void changeColor(QColor color) = 0;
 
+    virtual void save(std::ofstream& file, int level) = 0;
+
     Shape() = default;
 
     void select();

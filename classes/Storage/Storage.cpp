@@ -6,6 +6,8 @@
 #include "classes/Group/Group.h"
 #include "classes/PrimitiveShape/PrimitiveShape.h"
 
+#include <fstream>
+
 Storage::Storage() {
     std::vector<Shape *> shapes;
 
@@ -24,6 +26,14 @@ bool Storage::hasOverlap(Point &pos) {
     }
 
     return false;
+}
+
+void Storage::save(std::ofstream &file) {
+    file << this->storage.size() << "\n";
+
+    for (auto& shape : this->storage) {
+        shape->save(file, 0);
+    }
 }
 
 int Storage::size() {
@@ -227,6 +237,16 @@ void Storage::changeSize(Shape *shape, std::vector<float> sizes) {
 }
 
 Storage::~Storage() {
+    std::ofstream file;
+
+    file.open("./../save.txt");
+
+    if (file.is_open()) {
+        this->save(file);
+    }
+
+    file.close();
+
     for (int i = 0; i < this->storage.size(); i++) {
         delete this->storage[i];
     }

@@ -1,5 +1,8 @@
 
 #include "PrimitiveShape.h"
+#include <fstream>
+#include <string>
+#include <QDebug>
 
 PrimitiveShape::PrimitiveShape(std::vector<SizeObject> sizes, Point& center): Shape(), center(center) {
     for (int i = 0; i < sizes.size(); i++) {
@@ -18,6 +21,23 @@ Point PrimitiveShape::getCenter() {
 void PrimitiveShape::move(int dx, int dy) {
     this->center.setX(this->center.getX() + dx);
     this->center.setY(this->center.getY() + dy);
+}
+
+void PrimitiveShape::save(std::ofstream &file, int level) {
+    for (int i = 0; i < level; i++) {
+        file << "\t";
+    }
+
+    file << this->getShapeName() << " ";
+
+    for (auto& size : this->sizes) {
+        file << std::to_string(size.getSize()) << " ";
+    }
+
+    file << this->getColor().name().toStdString() << " ";
+    file << this->getCenter().getX() << " " << this->getCenter().getY();
+
+    file << "\n";
 }
 
 void PrimitiveShape::changeColor(QColor color) {

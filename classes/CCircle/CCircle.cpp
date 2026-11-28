@@ -1,6 +1,3 @@
-//
-// Created by nikit on 10/4/2026.
-//
 
 #include "CCircle.h"
 

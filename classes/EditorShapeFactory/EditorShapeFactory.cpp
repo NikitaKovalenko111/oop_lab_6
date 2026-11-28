@@ -8,9 +8,7 @@
 #include "classes/Square/Square.h"
 #include "classes/Triangle/Triangle.h"
 
-EditorShapeFactory::EditorShapeFactory(std::vector<float>& sizes, Point& center): sizes(sizes), center(center) {}
-
-PrimitiveShape *EditorShapeFactory::createShape(std::string &type) {
+Shape *EditorShapeFactory::createShape(std::string &type, std::vector<float> sizes, Point& center) {
     if (type == "Circle") {
         return new CCircle(sizes[0], center);
     }

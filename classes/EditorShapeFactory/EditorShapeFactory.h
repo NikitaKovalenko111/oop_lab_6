@@ -9,13 +9,10 @@
 
 
 class EditorShapeFactory: public ShapeFactory {
-private:
-    std::vector<float> sizes;
-    Point center;
 public:
-    EditorShapeFactory(std::vector<float>& sizes, Point& center);
+    EditorShapeFactory() = default;
 
-    PrimitiveShape* createShape(std::string& type) override;
+    Shape* createShape(std::string& type, std::vector<float> sizes, Point& center) override;
 };
 
 

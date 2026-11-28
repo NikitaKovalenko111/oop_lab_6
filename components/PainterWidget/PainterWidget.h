@@ -51,6 +51,8 @@ private:
 
     bool isFit(QRectF rect);
 
+    void save(std::ofstream& file);
+
     ~PainterWidget();
 
 protected:
