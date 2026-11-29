@@ -24,7 +24,7 @@ public:
     void save(std::ofstream& file);
     void load(std::ifstream& file);
 
-    void makeGroup();
+    Shape* makeGroup();
     void ungroup();
 
     bool isSelectedAt(Point& pos);
@@ -37,6 +37,9 @@ public:
     void draw(QPainter &painter);
     void toggleSelection(Point& pos);
     void deselectAll();
+
+    Shape* getAt(int idx);
+    int getSize();
 
     void clear();
 

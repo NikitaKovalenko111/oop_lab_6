@@ -168,9 +168,9 @@ Shape* Storage::getSelectedShape() {
     }
 }
 
-void Storage::makeGroup() {
+Shape* Storage::makeGroup() {
     if (getSelectedCount() < 2)
-        return;
+        return nullptr;
 
     Group* group = new Group();
 
@@ -186,6 +186,8 @@ void Storage::makeGroup() {
     group->select();
 
     add(group);
+
+    return group;
 }
 
 void Storage::ungroup() {
@@ -275,6 +277,14 @@ std::vector<Shape*> Storage::getSelectedShapes() {
     }
 
     return shapes;
+}
+
+Shape *Storage::getAt(int idx) {
+    return this->storage[idx];
+}
+
+int Storage::getSize() {
+    return this->storage.size();
 }
 
 void Storage::clear() {

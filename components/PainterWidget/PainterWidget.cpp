@@ -12,6 +12,7 @@
 #include "classes/Commands/ChangeColorCommand/ChangeColorCommand.h"
 #include "classes/Commands/ChangeSizeCommand/ChangeSizeCommand.h"
 #include "classes/Commands/DeleteCommand/DeleteCommand.h"
+#include "classes/Commands/GroupCommand/GroupCommand.h"
 #include "classes/Commands/MoveCommand/MoveCommand.h"
 
 PainterWidget::PainterWidget(QWidget *parent) : QWidget(parent) {
@@ -288,10 +289,9 @@ void PainterWidget::makeGroup() {
     if (storage->getSelectedCount() < 2)
         return;
 
-    storage->makeGroup();
+    commandManager->executeCommand(new GroupCommand(storage), {});
 
     emit oneSelected();
-    update();
     setFocus();
 }
 
