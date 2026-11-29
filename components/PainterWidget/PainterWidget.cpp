@@ -73,6 +73,7 @@ void PainterWidget::setManager(CommandManager *commandManager) {
 void PainterWidget::keyPressEvent(QKeyEvent *event) {
     if (event->key() == Qt::Key_Z && event->modifiers() == Qt::ControlModifier) {
         this->commandManager->undoCommand();
+        updateMinSize();
 
         return;
     }
@@ -85,6 +86,7 @@ void PainterWidget::keyPressEvent(QKeyEvent *event) {
         this->commandManager->executeCommand(deleteCommand, selectedShapes);
 
         this->isDragging = false;
+        updateMinSize();
         emit noOneSelected();
     }
 
@@ -124,6 +126,7 @@ void PainterWidget::keyPressEvent(QKeyEvent *event) {
         std::vector<Shape*> selectedShapes = this->storage->getSelectedShapes();
 
         this->commandManager->executeCommand(moveCommand, selectedShapes);
+        updateMinSize();
     }
 }
 
@@ -149,6 +152,7 @@ void PainterWidget::mouseMoveEvent(QMouseEvent *event) {
         std::vector<Shape*> selectedShapes = this->storage->getSelectedShapes();
 
         this->commandManager->executeCommand(moveCommand, selectedShapes);
+        updateMinSize();
 
         this->previousPressedPoint = event->pos();
     }
