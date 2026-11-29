@@ -51,6 +51,12 @@ std::vector<Shape*> Group::getShapes() {
     return shapes;
 }
 
+void Group::setColors(std::vector<QColor>& colors, std::size_t& index) {
+    for (auto* shape : shapes) {
+        shape->setColors(colors, index);
+    }
+}
+
 void Group::load(std::istream &file, ShapeFactory& factory) {
     int size;
 

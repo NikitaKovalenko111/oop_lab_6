@@ -32,7 +32,6 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     setCentralWidget(central);
 
     cmdManager->setUpdateFunction([this]() {
-        ui->widget->updateMinSize();
         ui->widget->update();
     });
 

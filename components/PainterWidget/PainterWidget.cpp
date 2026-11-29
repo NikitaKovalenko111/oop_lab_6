@@ -213,6 +213,7 @@ void PainterWidget::mousePressEvent(QMouseEvent *event) {
             AddCommand* addCmd = new AddCommand(storage);
 
             this->commandManager->executeCommand(addCmd, {sq});
+            updateMinSize();
         }
 
         if (this->storage->getSelectedCount() > 1) {
@@ -336,6 +337,7 @@ void PainterWidget::changeShapeSize(int size, std::string shapeObjectName) {
             }
         }
 
+
         ChangeSizeCommand* csCommand = new ChangeSizeCommand(sizesNums);
         commandManager->executeCommand(csCommand, {prShape});
 
@@ -344,6 +346,8 @@ void PainterWidget::changeShapeSize(int size, std::string shapeObjectName) {
 
             emit this->shapeSizeReseted();
         }
+
+        updateMinSize();
     }
 }
 

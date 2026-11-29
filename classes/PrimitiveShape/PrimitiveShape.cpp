@@ -69,6 +69,11 @@ void PrimitiveShape::changeColor(QColor color) {
     this->color = color;
 }
 
+void PrimitiveShape::setColors(std::vector<QColor>& colors, std::size_t& index) {
+    changeColor(colors.at(index));
+    index++;
+}
+
 std::vector<QColor> PrimitiveShape::getColors() {
     return {this->color};
 }

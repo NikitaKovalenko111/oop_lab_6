@@ -22,6 +22,7 @@ public:
 
     void changeColor(QColor color) override;
     std::vector<QColor> getColors() override;
+    void setColors(std::vector<QColor> &colors, std::size_t &index) override;
 
     void move(int dx, int dy) override;
     void draw(QPainter &painter) override;

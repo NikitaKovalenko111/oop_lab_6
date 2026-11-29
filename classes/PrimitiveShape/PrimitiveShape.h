@@ -23,6 +23,7 @@ public:
     void load(std::istream &stream, ShapeFactory& factory) override;
 
     std::vector<QColor> getColors() override;
+    void setColors(std::vector<QColor>& colors, std::size_t& index) override;
 
     void changeColor(QColor color) override;
 

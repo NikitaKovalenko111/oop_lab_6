@@ -21,25 +21,14 @@ void ChangeColorCommand::execute(std::vector<Shape *> selection) {
 }
 
 void ChangeColorCommand::unexecute() {
-    for (int i = 0; i < prevColors.size(); i++) {
-        Group* group = dynamic_cast<Group*>(this->selection.at(i));
+    std::size_t index = 0;
 
-        if (group) {
-            std::vector<Shape*> shapes = group->getShapes();
-
-            for (auto& shape : shapes) {
-                shape->changeColor(prevColors[i]);
-                i++;
-            }
-
-            continue;
-        }
-
-        this->selection.at(i)->changeColor(prevColors[i]);
+    for (auto* shape : selection) {
+        shape->setColors(prevColors, index);
     }
 
-    this->selection.clear();
-    this->prevColors.clear();
+    selection.clear();
+    prevColors.clear();
 }
 
 Command *ChangeColorCommand::clone() {
