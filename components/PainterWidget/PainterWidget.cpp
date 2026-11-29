@@ -1,41 +1,34 @@
 
 #include "PainterWidget.h"
-#include <QPainter>
+#include <algorithm>
+#include <cmath>
+#include <QKeyEvent>
+#include <QMouseEvent>
 
-#include "classes/CCircle/CCircle.h"
 #include "classes/EditorShapeFactory/EditorShapeFactory.h"
 #include "classes/Storage/Storage.h"
 
 #include <fstream>
 
-#include "classes/Commands/AddCommand/AddCommand.h"
-#include "classes/Commands/ChangeColorCommand/ChangeColorCommand.h"
-#include "classes/Commands/ChangeSizeCommand/ChangeSizeCommand.h"
-#include "classes/Commands/DeleteCommand/DeleteCommand.h"
-#include "classes/Commands/GroupCommand/GroupCommand.h"
-#include "classes/Commands/MoveCommand/MoveCommand.h"
-#include "classes/Commands/UngroupCommand/UngroupCommand.h"
+#include "plugins/commands/AddCommand/AddCommand.h"
+#include "plugins/commands/ChangeColorCommand/ChangeColorCommand.h"
+#include "plugins/commands/ChangeSizeCommand/ChangeSizeCommand.h"
+#include "plugins/commands/DeleteCommand/DeleteCommand.h"
+#include "plugins/commands/GroupCommand/GroupCommand.h"
+#include "plugins/commands/MoveCommand/MoveCommand.h"
+#include "plugins/commands/UngroupCommand/UngroupCommand.h"
+#include "core/Point/Point.h"
+#include "core/Shape/Shape.h"
+#include "core/PrimitiveShape/PrimitiveShape.h"
 
 PainterWidget::PainterWidget(QWidget *parent) : QWidget(parent) {
     this->setFocusPolicy(Qt::StrongFocus);
-
-    Point *point = new Point(0, 0);
-
-    EditorShapeFactory factory;
-
-    std::string type = "Circle";
-    Shape* shape = factory.createShape(type, {40}, *point);
-    PrimitiveShape* prShape = dynamic_cast<PrimitiveShape*>(shape);
-
-    this->selectedShapeToCreate = prShape;
-
-    delete point;
 }
 
 void PainterWidget::load(std::ifstream &file) {
     this->commandManager->clearHistory();
 
-    this->storage->load(file);
+    this->storage->load(file, *this->shapeFactory);
 
     isDragging = false;
 
@@ -201,10 +194,9 @@ void PainterWidget::mousePressEvent(QMouseEvent *event) {
                 sizes[i] = this->selectedShapeToCreate->getSizes()[i].getSize();
             }
 
-            EditorShapeFactory factory;
 
             std::string type = this->getSelectedShapeToCreate()->getShapeName();
-            sq = factory.createShape(type, sizes, *point);
+            sq = this->shapeFactory->createShape(type, sizes, *point);
 
             if (!sq)
                 return;
@@ -251,9 +243,7 @@ void PainterWidget::changeColor(QColor color) {
 void PainterWidget::changeShape(std::string shapeName) {
     Point point(0, 0);
 
-    EditorShapeFactory factory;
-
-    Shape* shape = factory.createShape(shapeName, {40, 80}, point);
+    Shape* shape = this->shapeFactory->createShape(shapeName, this->shapeFactory->getDefaultSizes(shapeName), point);
     auto* prShape = dynamic_cast<PrimitiveShape*>(shape);
 
     if (!prShape) {
@@ -296,6 +286,10 @@ void PainterWidget::makeGroup() {
 
     emit oneSelected();
     setFocus();
+}
+
+void PainterWidget::setFactory(EditorShapeFactory *shapeFactory) {
+    this->shapeFactory = shapeFactory;
 }
 
 void PainterWidget::ungroup() {

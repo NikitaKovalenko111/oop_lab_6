@@ -5,6 +5,8 @@
 #include <QMainWindow>
 
 #include "classes/CommandManager/CommandManager.h"
+#include "classes/EditorShapeFactory/EditorShapeFactory.h"
+#include "classes/PluginManager/PluginManager.h"
 #include "classes/Storage/Storage.h"
 
 
@@ -37,18 +39,16 @@ private:
 
     CommandManager* commandManager;
 
-    void onCircleButtonClicked();
-    void onSquareButtonClicked();
-    void onTriangleButtonClicked();
-    void onRectangleButtonClicked();
-    void onEllipseButtonClicked();
-    void onLineButtonClicked();
+    PluginManager* pluginManager;
+    EditorShapeFactory* shapeFactory;
 
     void showInputs(Shape* shape);
     void deleteInputs();
     void shapeSizeReset();
     void save();
     void load();
+
+    void initShapeButtons();
 
     void colorPickerClicked();
 

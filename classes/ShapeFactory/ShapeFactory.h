@@ -1,7 +1,7 @@
 
 #ifndef OOP_LAB_6_SHAPEFACTORY_H
 #define OOP_LAB_6_SHAPEFACTORY_H
-#include "classes/Shape/Shape.h"
+#include "core/Shape/Shape.h"
 
 class ShapeFactory {
 public:

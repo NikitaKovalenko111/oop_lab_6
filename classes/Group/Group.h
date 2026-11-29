@@ -3,7 +3,7 @@
 #define OOP_LAB_6_GROUP_H
 #include <vector>
 
-#include "classes/Shape/Shape.h"
+#include "core/Shape/Shape.h"
 
 
 class Group: public Shape {

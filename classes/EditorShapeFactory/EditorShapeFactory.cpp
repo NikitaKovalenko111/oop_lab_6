@@ -1,51 +1,35 @@
 
 #include "EditorShapeFactory.h"
+#include <istream>
 
-#include "classes/CCircle/CCircle.h"
-#include "classes/Ellipse/Ellipse.h"
 #include "classes/Group/Group.h"
-#include "classes/Line/Line.h"
-#include "classes/Rectangle/Rectangle.h"
-#include "classes/Square/Square.h"
-#include "classes/Triangle/Triangle.h"
 
-Shape *EditorShapeFactory::createShape(std::string &type, std::vector<float> sizes, Point& center) {
-    if (type == "Circle") {
-        return new CCircle(sizes[0], center);
-    }
-
-    if (type == "Square") {
-        return new Square(sizes[0], center);
-    }
-
-    if (type == "Ellipse") {
-        return new Ellipse(sizes[0], sizes[1], center);
-    }
-
-    if (type == "Line") {
-        return new Line(sizes[0], center);
-    }
-
-    if (type == "Rectangle") {
-        return new Rectangle(sizes[0], sizes[1], center);
-    }
-
-    if (type == "Triangle") {
-        return new Triangle(sizes[0], center);
-    }
-
+Shape* EditorShapeFactory::createShape(
+    std::string& type,
+    std::vector<float> sizes,
+    Point& center
+) {
     if (type == "Group") {
         return new Group();
     }
 
-    return nullptr;
+    auto it = shapePlugins.find(type);
+
+    if (it == shapePlugins.end())
+        return nullptr;
+
+    return it->second->createShape(sizes, center);
+}
+
+void EditorShapeFactory::registerPlugin(ShapePlugin* plugin) {
+    shapePlugins[plugin->getShapeName()] = plugin;
 }
 
 Shape *EditorShapeFactory::loadShape(std::string &type, std::istream &stream) {
     Shape* shape;
     Point baseCenter(0, 0);
 
-    shape = createShape(type, {40, 80}, baseCenter);
+    shape = createShape(type, getDefaultSizes(type), baseCenter);
 
     if (!shape) {
         stream.setstate(std::ios::failbit);
@@ -60,4 +44,16 @@ Shape *EditorShapeFactory::loadShape(std::string &type, std::istream &stream) {
     }
 
     return shape;
+}
+
+std::vector<float> EditorShapeFactory::getDefaultSizes(
+    const std::string& type
+) {
+    auto it = shapePlugins.find(type);
+
+    if (it != shapePlugins.end()) {
+        return it->second->getDefaultSizes();
+    }
+
+    return {40, 80};
 }

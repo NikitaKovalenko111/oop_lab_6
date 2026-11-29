@@ -2,9 +2,10 @@
 #ifndef OOP_LAB_4_STORAGE_H
 #define OOP_LAB_4_STORAGE_H
 #include <vector>
+#include <optional>
 
-#include "classes/Point/Point.h"
-#include "classes/Shape/Shape.h"
+#include "core/Point/Point.h"
+#include "core/Shape/Shape.h"
 
 class Storage {
 public:
@@ -22,7 +23,7 @@ public:
     std::optional<QRectF> boundingRect();
 
     void save(std::ofstream& file);
-    void load(std::ifstream& file);
+    void load(std::ifstream& file, ShapeFactory& factory);
 
     Shape* makeGroup();
     void ungroup();

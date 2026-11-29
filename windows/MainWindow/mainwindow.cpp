@@ -1,5 +1,6 @@
 
 #include "mainwindow.h"
+#include <QAction>
 
 #include <fstream>
 
@@ -12,6 +13,8 @@
 #include <QFileDialog>
 
 #include "classes/CommandManager/CommandManager.h"
+#include "classes/EditorShapeFactory/EditorShapeFactory.h"
+#include "classes/PluginManager/PluginManager.h"
 #include "components/PainterWidget/PainterWidget.h"
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWindow) {
@@ -20,6 +23,18 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
 
     this->commandManager = cmdManager;
     this->storage = storage;
+
+    pluginManager = new PluginManager();
+    shapeFactory = new EditorShapeFactory();
+
+    pluginManager->loadPlugins(
+        QCoreApplication::applicationDirPath()
+        + "/editor_plugins"
+    );
+
+    for (auto* plugin : pluginManager->getShapePlugins()) {
+        shapeFactory->registerPlugin(plugin);
+    }
 
     QWidget *central = new QWidget(this);
     ui->setupUi(central);
@@ -56,20 +71,42 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
         this->showInputs(ui->widget->getSelectedShapeToCreate());
     });
 
-    connect(ui->pushButton, &QPushButton::clicked, this, &MainWindow::onCircleButtonClicked);
-    connect(ui->pushButton_2, &QPushButton::clicked, this, &MainWindow::onLineButtonClicked);
-    connect(ui->pushButton_3, &QPushButton::clicked, this, &MainWindow::onSquareButtonClicked);
-    connect(ui->pushButton_4, &QPushButton::clicked, this, &MainWindow::onTriangleButtonClicked);
-    connect(ui->pushButton_5, &QPushButton::clicked, this, &MainWindow::onRectangleButtonClicked);
-    connect(ui->pushButton_6, &QPushButton::clicked, this, &MainWindow::onEllipseButtonClicked);
-
     ui->widget->setStorage(storage);
     ui->widget->setManager(cmdManager);
+    ui->widget->setFactory(shapeFactory);
+
+    this->initShapeButtons();
 }
 
 void MainWindow::keyPressEvent(QKeyEvent *event) {
     if (event->key() == Qt::Key_Z && event->modifiers() == Qt::ControlModifier) {
         this->commandManager->undoCommand();
+    }
+}
+
+void MainWindow::initShapeButtons() {
+    for (auto* plugin : pluginManager->getShapePlugins()) {
+        std::string type = plugin->getShapeName();
+
+        QPushButton* button = new QPushButton(
+            QString::fromStdString(type)
+        );
+
+        connect(button, &QPushButton::clicked, this, [this, type]() {
+            emit shapeButtonClicked(type);
+        });
+
+        ui->shapeButtonsLayout->addWidget(button);
+    }
+
+    const auto& plugins = pluginManager->getShapePlugins();
+
+    if (!plugins.empty()) {
+        ui->widget->changeShape(
+            plugins.front()->getShapeName()
+        );
+    } else {
+        ui->widget->setEnabled(false);
     }
 }
 
@@ -119,6 +156,8 @@ MainWindow::~MainWindow() {
     delete commandManager;
     delete ui;
     delete this->storage;
+    delete this->pluginManager;
+    delete this->shapeFactory;
 }
 
 void MainWindow::deleteInputs() {
@@ -218,29 +257,5 @@ void MainWindow::showInputs(Shape* shape) {
         ui->verticalLayout_3->addWidget(label);
         ui->verticalLayout_3->addWidget(spinBox);
     }
-}
-
-void MainWindow::onCircleButtonClicked() {
-    emit this->shapeButtonClicked("Circle");
-}
-
-void MainWindow::onEllipseButtonClicked() {
-    emit this->shapeButtonClicked("Ellipse");
-}
-
-void MainWindow::onRectangleButtonClicked() {
-    emit this->shapeButtonClicked("Rectangle");
-}
-
-void MainWindow::onSquareButtonClicked() {
-    emit this->shapeButtonClicked("Square");
-}
-
-void MainWindow::onTriangleButtonClicked() {
-    emit this->shapeButtonClicked("Triangle");
-}
-
-void MainWindow::onLineButtonClicked() {
-    emit this->shapeButtonClicked("Line");
 }
 

@@ -2,8 +2,9 @@
 #ifndef OOP_LAB_6_COMMANDMANAGER_H
 #define OOP_LAB_6_COMMANDMANAGER_H
 #include <stack>
+#include <functional>
 
-#include "classes/Commands/Command/Command.h"
+#include "core/Command/Command.h"
 
 
 class CommandManager {

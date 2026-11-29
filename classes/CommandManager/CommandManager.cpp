@@ -1,5 +1,6 @@
 
 #include "CommandManager.h"
+#include <utility>
 
 void CommandManager::setUpdateFunction(std::function<void()> callback) {
     this->update = std::move(callback);

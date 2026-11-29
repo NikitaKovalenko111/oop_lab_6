@@ -1,10 +1,12 @@
 
 #include "Storage.h"
+#include <algorithm>
+#include <functional>
 
 #include <stack>
 
 #include "classes/Group/Group.h"
-#include "classes/PrimitiveShape/PrimitiveShape.h"
+#include "core/PrimitiveShape/PrimitiveShape.h"
 
 #include <fstream>
 
@@ -240,10 +242,8 @@ void Storage::changeSize(Shape *shape, std::vector<float> sizes) {
     }
 }
 
-void Storage::load(std::ifstream &file) {
+void Storage::load(std::ifstream &file, ShapeFactory& factory) {
     this->clear();
-
-    EditorShapeFactory factory;
 
     int count;
 
