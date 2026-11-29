@@ -11,6 +11,7 @@
 class ShapePlugin {
 public:
     virtual std::string getShapeName() = 0;
+    virtual std::string getShapeLabel() = 0;
 
     virtual std::vector<float> getDefaultSizes() = 0;
 

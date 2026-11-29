@@ -168,6 +168,8 @@ Shape* Storage::getSelectedShape() {
             return this->storage[i];
         }
     }
+
+    return nullptr;
 }
 
 Shape* Storage::makeGroup() {

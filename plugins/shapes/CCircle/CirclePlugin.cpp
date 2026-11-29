@@ -5,6 +5,10 @@ std::string CirclePlugin::getShapeName() {
     return "Circle";
 }
 
+std::string CirclePlugin::getShapeLabel() {
+    return "Круг";
+}
+
 std::vector<float> CirclePlugin::getDefaultSizes() {
     return {40};
 }

@@ -85,18 +85,23 @@ void MainWindow::keyPressEvent(QKeyEvent *event) {
 }
 
 void MainWindow::initShapeButtons() {
+    int index = 0;
+
     for (auto* plugin : pluginManager->getShapePlugins()) {
         std::string type = plugin->getShapeName();
+        std::string label = plugin->getShapeLabel();
 
         QPushButton* button = new QPushButton(
-            QString::fromStdString(type)
+            QString::fromStdString(label)
         );
+
+        button->setMinimumSize(150, 40);
 
         connect(button, &QPushButton::clicked, this, [this, type]() {
             emit shapeButtonClicked(type);
         });
 
-        ui->shapeButtonsLayout->addWidget(button);
+        ui->shapeButtonsLayout->insertWidget(index++, button);
     }
 
     const auto& plugins = pluginManager->getShapePlugins();
@@ -154,10 +159,13 @@ Storage *MainWindow::getStorage() {
 
 MainWindow::~MainWindow() {
     delete commandManager;
+
+    delete takeCentralWidget();
+
     delete ui;
-    delete this->storage;
-    delete this->pluginManager;
-    delete this->shapeFactory;
+    delete storage;
+    delete shapeFactory;
+    delete pluginManager;
 }
 
 void MainWindow::deleteInputs() {

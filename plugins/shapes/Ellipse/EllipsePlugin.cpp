@@ -5,6 +5,10 @@ std::string EllipsePlugin::getShapeName() {
     return "Ellipse";
 }
 
+std::string EllipsePlugin::getShapeLabel() {
+    return "Эллипс";
+}
+
 std::vector<float> EllipsePlugin::getDefaultSizes() {
     return {40, 80};
 }

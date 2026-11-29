@@ -2,7 +2,11 @@
 #include "Triangle.h"
 
 std::string TrianglePlugin::getShapeName() {
-    return "Line";
+    return "Triangle";
+}
+
+std::string TrianglePlugin::getShapeLabel() {
+    return "Треугольник";
 }
 
 std::vector<float> TrianglePlugin::getDefaultSizes() {

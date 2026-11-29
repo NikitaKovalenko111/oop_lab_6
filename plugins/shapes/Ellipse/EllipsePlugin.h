@@ -11,6 +11,7 @@ class EllipsePlugin : public QObject, public ShapePlugin {
 
 public:
     std::string getShapeName() override;
+    std::string getShapeLabel() override;
 
     std::vector<float> getDefaultSizes() override;
 

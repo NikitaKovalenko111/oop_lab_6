@@ -5,6 +5,10 @@ std::string LinePlugin::getShapeName() {
     return "Line";
 }
 
+std::string LinePlugin::getShapeLabel() {
+    return "Линия";
+}
+
 std::vector<float> LinePlugin::getDefaultSizes() {
     return {40};
 }

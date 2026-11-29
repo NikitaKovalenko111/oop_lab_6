@@ -2,7 +2,11 @@
 #include "Square.h"
 
 std::string SquarePlugin::getShapeName() {
-    return "Line";
+    return "Square";
+}
+
+std::string SquarePlugin::getShapeLabel() {
+    return "Квадрат";
 }
 
 std::vector<float> SquarePlugin::getDefaultSizes() {

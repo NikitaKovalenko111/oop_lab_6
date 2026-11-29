@@ -2,11 +2,15 @@
 #include "Rectangle.h"
 
 std::string RectanglePlugin::getShapeName() {
-    return "Line";
+    return "Rectangle";
+}
+
+std::string RectanglePlugin::getShapeLabel() {
+    return "Прямоугольник";
 }
 
 std::vector<float> RectanglePlugin::getDefaultSizes() {
-    return {40};
+    return {40, 80};
 }
 
 Shape* RectanglePlugin::createShape(

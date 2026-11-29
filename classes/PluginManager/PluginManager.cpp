@@ -18,7 +18,6 @@ void PluginManager::loadPlugins(const QString& path) {
         QObject* instance = loader->instance();
 
         if (!instance) {
-            qDebug() << loader->errorString();
             continue;
         }
 
@@ -27,8 +26,6 @@ void PluginManager::loadPlugins(const QString& path) {
         if (plugin) {
             shapePlugins.push_back(plugin);
             loaders.push_back(std::move(loader));
-
-            qDebug() << "Loaded:" << file.fileName();
         }
     }
 }
