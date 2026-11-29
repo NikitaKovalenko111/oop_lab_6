@@ -12,15 +12,20 @@ void GroupCommand::execute(std::vector<Shape *> selection) {
 }
 
 void GroupCommand::unexecute() {
-    this->storage->extractExact(this->selection[0]);
+    Group* group = dynamic_cast<Group*>(selection[0]);
 
-    Group* group = dynamic_cast<Group*>(this->selection[0]);
+    if (!group)
+        return;
 
-    if (group) {
-        for (auto& shape : group->getShapes()) {
-            this->storage->add(shape);
-        }
+    storage->extractExact(group);
+
+    for (auto* shape : group->extractShapes()) {
+        storage->add(shape);
+        shape->select();
     }
+
+    delete group;
+    selection.clear();
 }
 
 Command* GroupCommand::clone() {

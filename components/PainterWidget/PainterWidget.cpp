@@ -14,6 +14,7 @@
 #include "classes/Commands/DeleteCommand/DeleteCommand.h"
 #include "classes/Commands/GroupCommand/GroupCommand.h"
 #include "classes/Commands/MoveCommand/MoveCommand.h"
+#include "classes/Commands/UngroupCommand/UngroupCommand.h"
 
 PainterWidget::PainterWidget(QWidget *parent) : QWidget(parent) {
     this->setFocusPolicy(Qt::StrongFocus);
@@ -296,10 +297,9 @@ void PainterWidget::makeGroup() {
 }
 
 void PainterWidget::ungroup() {
-    storage->ungroup();
+    commandManager->executeCommand(new UngroupCommand(storage), this->storage->getSelectedShapes());
 
     emit manySelected();
-    update();
     setFocus();
 }
 
