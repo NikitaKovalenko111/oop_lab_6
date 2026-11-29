@@ -33,6 +33,8 @@ PainterWidget::PainterWidget(QWidget *parent) : QWidget(parent) {
 }
 
 void PainterWidget::load(std::ifstream &file) {
+    this->commandManager->clearHistory();
+
     this->storage->load(file);
 
     isDragging = false;

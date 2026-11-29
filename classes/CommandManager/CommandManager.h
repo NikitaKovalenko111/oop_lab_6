@@ -16,6 +16,8 @@ public:
     void executeCommand(Command* command, std::vector<Shape*> selection);
     void undoCommand();
 
+    void clearHistory();
+
     void setUpdateFunction(std::function<void()> callback);
 
     ~CommandManager();

@@ -13,6 +13,13 @@ void CommandManager::executeCommand(Command *command, std::vector<Shape*> select
     update();
 }
 
+void CommandManager::clearHistory() {
+    while (!history.empty()) {
+        delete history.top();
+        history.pop();
+    }
+}
+
 void CommandManager::undoCommand() {
     if (this->history.empty()) {
         return;
@@ -29,8 +36,5 @@ void CommandManager::undoCommand() {
 }
 
 CommandManager::~CommandManager() {
-    while (!this->history.empty()) {
-        delete this->history.top();
-        this->history.pop();
-    }
+    this->clearHistory();
 }
