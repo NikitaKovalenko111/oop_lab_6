@@ -197,7 +197,7 @@ void MainWindow::showInputs(Shape* shape) {
 
     PrimitiveShape* prShape = dynamic_cast<PrimitiveShape*>(shape);
 
-    button->setStyleSheet("background-color: " + prShape->getColor().name());
+    button->setStyleSheet("background-color: " + prShape->getColors()[0].name());
 
     std::vector<SizeObject> sizes = prShape->getSizes();
 

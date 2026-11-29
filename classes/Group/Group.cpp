@@ -31,6 +31,26 @@ void Group::save(std::ofstream &file, int level) {
     }
 }
 
+std::vector<QColor> Group::getColors() {
+    std::vector<QColor> result;
+
+    for (auto& shape : shapes) {
+        if (shape->getColors().size() > 1) {
+            for (auto& color : shape->getColors()) {
+                result.push_back(color);
+            }
+        } else {
+            result.push_back(shape->getColors()[0]);
+        }
+    }
+
+    return result;
+}
+
+std::vector<Shape*> Group::getShapes() {
+    return shapes;
+}
+
 void Group::load(std::istream &file, ShapeFactory& factory) {
     int size;
 

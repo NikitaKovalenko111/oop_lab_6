@@ -10,6 +10,7 @@
 
 #include "classes/Commands/AddCommand/AddCommand.h"
 #include "classes/Commands/ChangeColorCommand/ChangeColorCommand.h"
+#include "classes/Commands/ChangeSizeCommand/ChangeSizeCommand.h"
 #include "classes/Commands/DeleteCommand/DeleteCommand.h"
 #include "classes/Commands/MoveCommand/MoveCommand.h"
 
@@ -207,7 +208,7 @@ void PainterWidget::mousePressEvent(QMouseEvent *event) {
                 return;
             }
 
-            sq->changeColor(this->selectedShapeToCreate->getColor());
+            sq->changeColor(this->selectedShapeToCreate->getColors()[0]);
 
             AddCommand* addCmd = new AddCommand(storage);
 
@@ -228,14 +229,13 @@ void PainterWidget::mousePressEvent(QMouseEvent *event) {
 }
 
 void PainterWidget::changeColor(QColor color) {
-    ChangeColorCommand* ccCommand = new ChangeColorCommand(color);
-
     if (this->storage->getSelectedCount() > 0) {
+        ChangeColorCommand* ccCommand = new ChangeColorCommand(color);
         std::vector<Shape*> selectedShapes = this->storage->getSelectedShapes();
 
         this->commandManager->executeCommand(ccCommand, selectedShapes);
     } else {
-        this->commandManager->executeCommand(ccCommand, { this->selectedShapeToCreate });
+        this->selectedShapeToCreate->changeColor(color);
     }
 }
 
@@ -336,20 +336,14 @@ void PainterWidget::changeShapeSize(int size, std::string shapeObjectName) {
             }
         }
 
-        prShape->changeSize(sizesNums);
+        ChangeSizeCommand* csCommand = new ChangeSizeCommand(sizesNums);
+        commandManager->executeCommand(csCommand, {prShape});
 
         if (!this->isFit(this->storage->getSelectedShape()->boundingRect())) {
-            for (int i = 0; i < sizes.size(); i++) {
-                sizesNums[i] = sizes[i].getSize();
-            }
+            commandManager->undoCommand();
 
-            prShape->changeSize(sizesNums);
             emit this->shapeSizeReseted();
-            return;
         }
-
-        updateMinSize();
-        update();
     }
 }
 

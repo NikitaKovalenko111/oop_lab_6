@@ -22,7 +22,7 @@ public:
     void save(std::ofstream& file, int level) override;
     void load(std::istream &stream, ShapeFactory& factory) override;
 
-    QColor getColor();
+    std::vector<QColor> getColors() override;
 
     void changeColor(QColor color) override;
 

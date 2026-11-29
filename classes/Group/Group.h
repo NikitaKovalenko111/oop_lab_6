@@ -21,11 +21,14 @@ public:
     void load(std::istream &file, ShapeFactory& factory) override;
 
     void changeColor(QColor color) override;
+    std::vector<QColor> getColors() override;
+
     void move(int dx, int dy) override;
     void draw(QPainter &painter) override;
     bool isClicked(Point &point) override;
     QRectF boundingRect() override;
 
+    std::vector<Shape*> getShapes();
     std::string getShapeName() override;
 
     ~Group();

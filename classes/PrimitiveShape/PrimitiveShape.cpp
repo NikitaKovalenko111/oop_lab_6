@@ -59,7 +59,7 @@ void PrimitiveShape::save(std::ofstream &file, int level) {
         file << std::to_string(size.getSize()) << " ";
     }
 
-    file << this->getColor().name().toStdString() << " ";
+    file << this->getColors()[0].name().toStdString() << " ";
     file << this->getCenter().getX() << " " << this->getCenter().getY();
 
     file << "\n";
@@ -69,8 +69,8 @@ void PrimitiveShape::changeColor(QColor color) {
     this->color = color;
 }
 
-QColor PrimitiveShape::getColor() {
-    return this->color;
+std::vector<QColor> PrimitiveShape::getColors() {
+    return {this->color};
 }
 
 void PrimitiveShape::changeSize(std::vector<float> sizes) {

@@ -24,6 +24,7 @@ public:
     virtual QRectF boundingRect() = 0;
 
     virtual void changeColor(QColor color) = 0;
+    virtual std::vector<QColor> getColors() = 0;
 
     virtual void save(std::ofstream& file, int level) = 0;
     virtual void load(std::istream& stream, ShapeFactory& factory) = 0;
