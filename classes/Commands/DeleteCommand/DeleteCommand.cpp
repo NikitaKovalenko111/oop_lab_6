@@ -15,8 +15,16 @@ void DeleteCommand::unexecute() {
     for (auto& shape : this->selection) {
         this->storage->add(shape);
     }
+
+    this->selection.clear();
 }
 
 Command *DeleteCommand::clone() {
     return new DeleteCommand(this->storage);
+}
+
+DeleteCommand::~DeleteCommand() {
+    for (auto& shape : selection) {
+        delete shape;
+    }
 }

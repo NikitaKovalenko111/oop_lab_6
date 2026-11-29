@@ -9,7 +9,9 @@
 #include <fstream>
 
 #include "classes/Commands/AddCommand/AddCommand.h"
+#include "classes/Commands/ChangeColorCommand/ChangeColorCommand.h"
 #include "classes/Commands/DeleteCommand/DeleteCommand.h"
+#include "classes/Commands/MoveCommand/MoveCommand.h"
 
 PainterWidget::PainterWidget(QWidget *parent) : QWidget(parent) {
     this->setFocusPolicy(Qt::StrongFocus);
@@ -117,9 +119,10 @@ void PainterWidget::keyPressEvent(QKeyEvent *event) {
     QRectF movedBox = box->translated(dx, dy);
 
     if (this->isFit(movedBox)) {
-        this->storage->moveSelected(dx, dy);
-        updateMinSize();
-        update();
+        MoveCommand *moveCommand = new MoveCommand(dx, dy);
+        std::vector<Shape*> selectedShapes = this->storage->getSelectedShapes();
+
+        this->commandManager->executeCommand(moveCommand, selectedShapes);
     }
 }
 
@@ -141,12 +144,12 @@ void PainterWidget::mouseMoveEvent(QMouseEvent *event) {
             dy = 0;
         }
 
-        this->storage->moveSelected(dx, dy);
+        MoveCommand *moveCommand = new MoveCommand(dx, dy);
+        std::vector<Shape*> selectedShapes = this->storage->getSelectedShapes();
+
+        this->commandManager->executeCommand(moveCommand, selectedShapes);
+
         this->previousPressedPoint = event->pos();
-
-        updateMinSize();
-
-        update();
     }
 }
 
@@ -209,8 +212,6 @@ void PainterWidget::mousePressEvent(QMouseEvent *event) {
             AddCommand* addCmd = new AddCommand(storage);
 
             this->commandManager->executeCommand(addCmd, {sq});
-
-            updateMinSize();
         }
 
         if (this->storage->getSelectedCount() > 1) {
@@ -227,12 +228,14 @@ void PainterWidget::mousePressEvent(QMouseEvent *event) {
 }
 
 void PainterWidget::changeColor(QColor color) {
-    if (this->storage->getSelectedCount() > 0) {
-        this->storage->changeSelectedColor(color);
+    ChangeColorCommand* ccCommand = new ChangeColorCommand(color);
 
-        update();
+    if (this->storage->getSelectedCount() > 0) {
+        std::vector<Shape*> selectedShapes = this->storage->getSelectedShapes();
+
+        this->commandManager->executeCommand(ccCommand, selectedShapes);
     } else {
-        this->selectedShapeToCreate->changeColor(color);
+        this->commandManager->executeCommand(ccCommand, { this->selectedShapeToCreate });
     }
 }
 

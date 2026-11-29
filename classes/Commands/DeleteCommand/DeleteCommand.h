@@ -20,9 +20,9 @@ public:
 
     virtual void execute(std::vector<Shape*> selection);
     virtual void unexecute();
-    
+
     virtual Command* clone();
-    virtual ~DeleteCommand() = default;
+    virtual ~DeleteCommand();
 };
 
 

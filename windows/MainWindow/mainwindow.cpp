@@ -117,6 +117,7 @@ Storage *MainWindow::getStorage() {
 }
 
 MainWindow::~MainWindow() {
+    delete commandManager;
     delete ui;
     delete this->storage;
 }

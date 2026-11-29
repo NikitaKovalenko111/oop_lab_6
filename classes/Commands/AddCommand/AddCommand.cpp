@@ -21,6 +21,8 @@ void AddCommand::unexecute() {
             delete shape;
         }
     }
+
+    this->selection.clear();
 }
 
 Command *AddCommand::clone() {
