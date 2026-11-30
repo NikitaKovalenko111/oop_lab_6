@@ -20,6 +20,7 @@
 #include "core/Point/Point.h"
 #include "core/Shape/Shape.h"
 #include "core/PrimitiveShape/PrimitiveShape.h"
+#include "plugins/commands/DeltaSizeCommand/DeltaSizeCommand.h"
 
 PainterWidget::PainterWidget(QWidget *parent) : QWidget(parent) {
     this->setFocusPolicy(Qt::StrongFocus);
@@ -52,8 +53,8 @@ void PainterWidget::updateMinSize() {
     for (int i = 0; i < storage->size(); i++) {
         QRectF rect = storage->getByIdx(i)->boundingRect();
 
-        minWidth = std::max(minWidth, static_cast<int>(std::ceil(rect.right())) + 1);
-        minHeight = std::max(minHeight, static_cast<int>(std::ceil(rect.bottom())) + 1);
+        minWidth = std::max(minWidth, static_cast<int>(std::ceil(rect.right())));
+        minHeight = std::max(minHeight, static_cast<int>(std::ceil(rect.bottom())));
     }
 
     setMinimumSize(minWidth, minHeight);
@@ -73,6 +74,44 @@ void PainterWidget::keyPressEvent(QKeyEvent *event) {
         updateMinSize();
 
         return;
+    }
+
+    if (event->key() == Qt::Key_Plus) {
+        this->commandManager->executeCommand(new DeltaSizeCommand(10), this->storage->getSelectedShapes());
+
+        auto box = this->storage->boundingRect();
+
+        if (!box) {
+            return;
+        }
+
+        QRectF rect = box.value_or(QRectF());
+
+        if (!this->isFit(rect)) {
+            this->commandManager->undoCommand();
+        }
+
+        if (this->storage->getSelectedCount() == 1) {
+            emit oneSelected();
+        } else if (this->storage->getSelectedCount() > 1) {
+            emit manySelected();
+        }
+
+        updateMinSize();
+        update();
+    }
+
+    if (event->key() == Qt::Key_Minus) {
+        this->commandManager->executeCommand(new DeltaSizeCommand(-10), this->storage->getSelectedShapes());
+
+        if (this->storage->getSelectedCount() == 1) {
+            emit oneSelected();
+        } else if (this->storage->getSelectedCount() > 1) {
+            emit manySelected();
+        }
+
+        updateMinSize();
+        update();
     }
 
     if (event->key() == Qt::Key_Delete) {

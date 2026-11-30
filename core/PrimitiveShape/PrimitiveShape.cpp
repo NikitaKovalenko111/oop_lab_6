@@ -18,6 +18,12 @@ Point PrimitiveShape::getCenter() {
     return this->center;
 }
 
+void PrimitiveShape::deltaSize(int delta) {
+    for (auto& size : this->sizes) {
+        size.setSize(size.getSize() + delta);
+    }
+}
+
 void PrimitiveShape::load(std::istream &stream, ShapeFactory& factory) {
     std::vector<float> loadedSizes(sizes.size());
     float x, y;

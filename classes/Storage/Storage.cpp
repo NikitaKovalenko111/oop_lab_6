@@ -32,6 +32,16 @@ bool Storage::hasOverlap(Point &pos) {
     return false;
 }
 
+void Storage::deltaSize(int delta) {
+    for (auto& shape : this->storage) {
+        if (!shape->getIsSelected()) {
+            continue;
+        }
+
+        shape->deltaSize(delta);
+    }
+}
+
 void Storage::save(std::ofstream &file) {
     file << this->storage.size() << "\n";
 

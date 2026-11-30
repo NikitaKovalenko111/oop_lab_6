@@ -22,6 +22,8 @@ public:
     void changeSelectedColor(QColor color);
     std::optional<QRectF> boundingRect();
 
+    void deltaSize(int delta);
+
     void save(std::ofstream& file);
     void load(std::ifstream& file, ShapeFactory& factory);
 

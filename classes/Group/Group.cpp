@@ -31,6 +31,12 @@ void Group::save(std::ofstream &file, int level) {
     }
 }
 
+void Group::deltaSize(int delta) {
+    for (auto& shape : shapes) {
+        shape->deltaSize(delta);
+    }
+}
+
 std::vector<QColor> Group::getColors() {
     std::vector<QColor> result;
 

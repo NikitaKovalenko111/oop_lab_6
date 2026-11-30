@@ -20,6 +20,8 @@ public:
     void save(std::ofstream &file, int level) override;
     void load(std::istream &file, ShapeFactory& factory) override;
 
+    void deltaSize(int delta) override;
+
     void changeColor(QColor color) override;
     std::vector<QColor> getColors() override;
     void setColors(std::vector<QColor> &colors, std::size_t &index) override;

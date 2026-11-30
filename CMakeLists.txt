@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.3)
+cmake_minimum_required(VERSION 4.1)
 project(oop_lab_6)
 
 set(CMAKE_CXX_STANDARD 26)
@@ -25,6 +25,8 @@ add_library(editor_core SHARED
         core/Command/Command.h
         core/Export.h
         core/interfaces/ShapePlugin.h
+        plugins/commands/DeltaSizeCommand/DeltaSizeCommand.cpp
+        plugins/commands/DeltaSizeCommand/DeltaSizeCommand.h
 )
 
 target_compile_definitions(editor_core PRIVATE
