@@ -212,6 +212,11 @@ void MainWindow::shapeSizeReset() {
 void MainWindow::showInputs(Shape* shape) {
     deleteInputs();
 
+    QLabel* pickerLabel = new QLabel();
+    pickerLabel->setText(QString::fromStdString("Цвет: "));
+
+    this->ui->verticalLayout_3->addWidget(pickerLabel);
+
     QPushButton* button = new QPushButton();
     button->setStyleSheet("background-color: white");
 
